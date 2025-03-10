@@ -21,8 +21,8 @@
 #
 
 class Song < ApplicationRecord
-  REMOTE_HOST = "http://localhost:3000"
-  #REMOTE_HOST = "https://wordstothesong.com"
+  #REMOTE_HOST = "http://localhost:3000"
+  REMOTE_HOST = "https://wordstothesong.com"
   belongs_to :user
   belongs_to :artist
 
@@ -38,6 +38,12 @@ class Song < ApplicationRecord
   before_validation :set_slug
 
   accepts_nested_attributes_for :lines
+  def self.ransackable_attributes(auth_object = nil)
+    [ "name" ]
+  end
+  def self.ransackable_associations(auth_object = nil)
+    [ "artist", "lines" ]
+  end
 
   def self.transcribe_mp3s
     songs = Dir.glob("/Volumes/Data/media/music/**/*.mp3")
@@ -48,22 +54,22 @@ class Song < ApplicationRecord
         "#{REMOTE_HOST}/artists/generate",
         { artist: { name: tag.artist } }.to_json
       )
-      artist = Artist.
-        find(JSON.parse(artist_response.body)["id"])
-      puts "Artist: #{artist.name}"
+      unless artist_id = JSON.parse(artist_response.body)["id"]
+        puts "Something went wrong creating #{tag.artist}"
+        next
+      end
       path_prefix = "#{Rails.root}"
-      puts "Checking #{tag.artist} - #{tag.title}"
       song_response = send_get_request(
         "#{REMOTE_HOST}/songs/exist", { song: {
-          artist_id: artist.id,
+          artist_id: artist_id,
           name: tag.title
         }
       }.to_json)
       if song_response.code == "200"
-        puts "Song already exists"
+        puts "#{tag.artist} - #{tag.title} already exists"
         next
       end
-      puts "Transcribing #{artist.name} - #{tag.title}"
+      puts "Transcribing #{tag.artist} - #{tag.title}"
       system(
         "cd #{path_prefix}/scripts/whisper.cpp && " \
           "./build/bin/whisper-cli " \
@@ -79,7 +85,7 @@ class Song < ApplicationRecord
       )
       song_response = send_post_request(
         "#{REMOTE_HOST}/songs/generate", { song: {
-          artist_id: artist.id,
+          artist_id: artist_id,
           name: tag.title,
           lines_attributes: output["transcription"].
             map { {
@@ -89,9 +95,12 @@ class Song < ApplicationRecord
           }
         }
       }.to_json)
-      puts song_response.body
       song_response
     end
+  end
+
+  def full_name
+    "#{artist_name} - #{name}"
   end
 
   def suggestion_for(user)

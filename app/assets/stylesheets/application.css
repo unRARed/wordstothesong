@@ -26,6 +26,8 @@ pre {
   word-wrap: break-word;       /* Internet Explorer 5.5+ */
 }
 
+p + p { margin-top: 1rem; }
+
 .c-button,
 input[type="submit"] {
   background-color: #007bff;

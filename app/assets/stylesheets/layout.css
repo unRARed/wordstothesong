@@ -7,13 +7,13 @@
     @apply mx-auto;
   }
   .c-db-layout-header {
-    background-color: #ffe994;
-    padding-top: 0.3rem;
-    padding-bottom: 0.3rem;
+    /* background-color: #ffe994; */
+    /* padding-top: 0.3rem; */
+    /* padding-bottom: 0.3rem; */
   }
   .c-db-layout-footer {
     text-align: center;
-    padding-top: 0.3rem;
-    padding-bottom: 0.3rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
   }
 }

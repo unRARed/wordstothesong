@@ -13,6 +13,7 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   root "static#index"
+  get "about", to: "static#about"
 
   get "signup", to: "registrations#new"
   post "signup", to: "registrations#create"

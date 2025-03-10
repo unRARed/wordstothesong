@@ -3,8 +3,6 @@ section.mx-auto.w-4xl
     h1 = @song.name
     h2 = @song.artist_name
   p
-    pre
-      - @song.lines.each do |line|
+    - @song.lines.each do |line|
+      pre.text-sm.border-1.border-gray-700.p-1
         = line.content
-        - if line != @song.lines.last
-          br

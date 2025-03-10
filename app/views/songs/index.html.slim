@@ -1,2 +1,23 @@
-- @songs.each do |song|
-  = link_to song.name, song_path(song)
+section.mx-auto.w-4xl
+  .center
+    table.table.table-xs
+      thead
+        tr
+          th
+            = sort_link(@search, :artists_name) do
+              span Artist
+          th
+            = sort_link(@search, :name) do
+              span Song
+      tbody
+        - @songs.group_by(&:artist_name).each do |name, songs|
+          tr
+            td colspan="2"
+              h2 = name
+            - songs.each do |song|
+              tr
+                td
+                  = name
+                td
+                  = link_to song_path(song)
+                    = song.full_name

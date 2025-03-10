@@ -26,9 +26,29 @@ html
     header.c-db-layout-header
       .mx-auto.px-2
         nav class="flex justify-between items-center"
-          a href="/" class="text-2xl font-bold"
-            | Words to the Song
           div
+            a href="/" class="text-2xl font-bold"
+              | Words to the Song
+            p.text-xs.text-gray-500
+              a href="about" class="text-blue-500"
+                | #{Song.count} poorly transcribed songs.
+          = search_form_for \
+            @search || Song.ransack(params[:search]),
+            url: songs_path,
+            html: { class: 'fieldset w-xs' } \
+          do |f|
+            - # = f.label :name_or_artists_name_cont
+            .join
+              = f.search_field :name_or_artist_name_cont,
+                class: 'input join-item'
+              = f.submit nil, class: 'btn join-item'
+          div
+            span<>
+              = link_to "Songs", songs_path,
+                class: "text-blue-500"
+            span<>
+              = link_to "About", about_path,
+                class: "text-blue-500"
             - if authenticated?
               span<
                 = link_to friendships_path, class: "text-blue-500"
@@ -47,8 +67,9 @@ html
               )
                 span< Log out
             - else
-              a href="/session/new" class="text-blue-500"
-                | Sign in
+              span<>
+                | |
+              a href="/session/new" class="text-blue-500" Sign in
 
     main.c-db-layout-main
       - flash.each do |type, message|

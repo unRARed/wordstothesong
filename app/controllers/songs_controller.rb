@@ -15,7 +15,8 @@ class SongsController < ApplicationController
   layout "song"
 
   def index
-    @songs = Song.all
+    @search = Song.ransack(params[:search])
+    @songs = @search.result(distinct: true)
   end
 
   def new
