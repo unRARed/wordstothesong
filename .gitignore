@@ -45,3 +45,5 @@ coverage
 
 # mine
 scripts/whisper.cpp
+
+/config/credentials/production.key

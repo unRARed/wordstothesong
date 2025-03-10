@@ -45,3 +45,5 @@
 # Ignore Docker-related files
 /.dockerignore
 /Dockerfile*
+
+/scripts/whisper.cpp
