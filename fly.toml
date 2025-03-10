@@ -50,3 +50,6 @@ console_command = '/rails/bin/rails console'
 
 [[vm]]
   size = 'shared-cpu-1x'
+  cpus = 1
+  cpu_kind = "performance"
+  memory = '512mb'
