@@ -7,6 +7,7 @@ class SongPolicy < ApplicationPolicy
 
   def index? = true
   def show? = true
+  def exist? = true
   def generate? = true
 
   def new? = user.present?

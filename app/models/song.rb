@@ -22,6 +22,7 @@
 
 class Song < ApplicationRecord
   REMOTE_HOST = "http://localhost:3000"
+  #REMOTE_HOST = "https://wordstothesong.com"
   belongs_to :user
   belongs_to :artist
 
@@ -43,15 +44,26 @@ class Song < ApplicationRecord
     songs.each do |path_to_mp3|
       mp3_file = File.open(path_to_mp3, "rb")
       tag = ID3Tag.read(mp3_file)
-      puts "Checking #{tag.artist} - #{tag.title}"
       artist_response = send_post_request(
         "#{REMOTE_HOST}/artists/generate",
         { artist: { name: tag.artist } }.to_json
       )
       artist = Artist.
         find(JSON.parse(artist_response.body)["id"])
-      puts "Transcribing #{artist.name} - #{tag.title}"
+      puts "Artist: #{artist.name}"
       path_prefix = "#{Rails.root}"
+      puts "Checking #{tag.artist} - #{tag.title}"
+      song_response = send_get_request(
+        "#{REMOTE_HOST}/songs/exist", { song: {
+          artist_id: artist.id,
+          name: tag.title
+        }
+      }.to_json)
+      if song_response.code == "200"
+        puts "Song already exists"
+        next
+      end
+      puts "Transcribing #{artist.name} - #{tag.title}"
       system(
         "cd #{path_prefix}/scripts/whisper.cpp && " \
           "./build/bin/whisper-cli " \
@@ -77,6 +89,8 @@ class Song < ApplicationRecord
           }
         }
       }.to_json)
+      puts song_response.body
+      song_response
     end
   end
 
@@ -107,13 +121,24 @@ class Song < ApplicationRecord
 
   def self.send_post_request(url, body)
     uri = URI(url)
-    req = Net::HTTP::Post.new(uri)
+    conn = Net::HTTP.new(uri.host, uri.port)
+    conn.use_ssl = true if uri.instance_of?(URI::HTTPS)
+    req = Net::HTTP::Post.new(uri.request_uri)
     req.body = body
     req.content_type = "application/json"
 
-    Net::HTTP.start(uri.hostname, uri.port) do |http|
-      http.request(req)
-    end
+    conn.request(req)
+  end
+
+  def self.send_get_request(url, body)
+    uri = URI(url)
+    conn = Net::HTTP.new(uri.host, uri.port)
+    conn.use_ssl = true if uri.instance_of?(URI::HTTPS)
+    req = Net::HTTP::Get.new(uri.request_uri)
+    req.body = body
+    req.content_type = "application/json"
+
+    conn.request(req)
   end
 
 private

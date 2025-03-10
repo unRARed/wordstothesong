@@ -30,6 +30,7 @@ Rails.application.routes.draw do
       get "look"
     end
     collection do
+      get "exist"
       post "generate"
     end
   end

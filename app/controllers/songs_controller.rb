@@ -3,9 +3,9 @@ class SongsController < ApplicationController
   skip_before_action :verify_authenticity_token,
     only: :generate
   skip_before_action :require_authentication,
-    only: [:generate, :index, :show]
+    only: [:generate, :exist, :index, :show]
   skip_after_action :verify_pundit_authorization,
-    only: [:generate, :index]
+    only: [:generate, :exist, :index]
 
   before_action :set_song, only: [
     :show, :edit, :update, :destroy,
@@ -50,9 +50,24 @@ class SongsController < ApplicationController
           song.save!
           message = "generated"
         end
-        render json: { id: song.id, message: message }
+        render json: { id: song.id, message: message },
+          status: 200
       rescue StandardError => e
-        render json: { message: e }
+        render json: { message: e }, status: 400
+      end
+    end
+  end
+
+  def exist
+    respond_to do |format|
+      format.json do
+        song = Song.find_by!(
+          artist_id: song_params[:artist_id],
+          name: song_params[:name]
+        )
+        render json: { id: song.id, message: "found" }
+      rescue StandardError => e
+        render json: { message: e }, status: 400
       end
     end
   end
