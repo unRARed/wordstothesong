@@ -1,0 +1,114 @@
+class SongsController < ApplicationController
+  # This is not ideal longer term
+  skip_before_action :verify_authenticity_token,
+    only: :generate
+  skip_before_action :require_authentication,
+    only: [:generate, :index, :show]
+  skip_after_action :verify_pundit_authorization,
+    only: [:generate, :index]
+
+  before_action :set_song, only: [
+    :show, :edit, :update, :destroy,
+    :add_user, :start, :look
+  ]
+
+  layout "song"
+
+  def index
+    @songs = Song.all
+  end
+
+  def new
+    @song = Song.new
+    authorize @song
+  end
+
+  def create
+    @song = Song.new
+    authorize @song
+    @song.user = Current.user
+    @song.save!
+    @song.users << @song.user
+    redirect_to @song, notice: "Song created!"
+  rescue ActiveRecord::RecordInvalid
+    render :new
+  end
+
+  def generate
+    respond_to do |format|
+      format.json do
+        song = Song.find_by(
+          artist_id: song_params[:artist_id],
+          name: song_params[:name]
+        )
+        if song.present?
+          message = "found"
+        else
+          song = Song.new(
+            song_params.merge(user: User.first)
+          )
+          song.save!
+          message = "generated"
+        end
+        render json: { id: song.id, message: message }
+      rescue StandardError => e
+        render json: { message: e }
+      end
+    end
+  end
+
+  def add_user
+    @song = Song.find_by(slug: params[:slug])
+    authorize @song
+    user = Current.user.friends.find(params[:user_id])
+    @song.users << user
+    redirect_to @song, notice: "Player added to song."
+  rescue StandardError => e
+    Rails.logger.tagged(controller_name, action_name) do |logger|
+      logger.error e.message
+    end
+    redirect_to @song, alert: "Something went wrong."
+  end
+
+  def start
+    @song.start
+    redirect_to @song, notice: "Song started!"
+  rescue StandardError => e
+    redirect_to @song, alert: "Song could not be started: #{e.message}"
+  end
+
+  def edit
+    @presenter = Presenter.new(
+      record: @song,
+      collection: @song.users,
+      data: { friends: Current.user.friends - @song.users }
+    )
+  end
+
+  def show; end
+  def update; end
+  def destroy; end
+
+  # Look at a card...
+  # essentially the card-show action
+  def look
+    @card = Cards::Card.find(params[:card_identifier])
+  end
+
+private
+
+  def song_params
+    params.
+      require(:song).
+      permit(
+        :name,
+        :artist_id,
+        lines_attributes: [ :user_id, :content ]
+      )
+  end
+
+  def set_song
+    @song = Song.find_by(slug: params[:slug])
+    authorize @song
+  end
+end

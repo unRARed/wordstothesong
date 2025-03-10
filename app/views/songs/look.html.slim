@@ -1,0 +1,9 @@
+= turbo_frame_tag :look
+  - if @card
+    = render partial: 'shared/card',
+      locals: { card: @card, is_large: true, is_staged: true }
+  - else
+    = render partial: 'shared/card',
+      locals: { card: Cards::Card.new,
+        is_face_down: true,
+        is_large: true }

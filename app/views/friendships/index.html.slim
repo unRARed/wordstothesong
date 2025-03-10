@@ -1,0 +1,49 @@
+.mx-auto.w-full.px-2.text-center
+  .flex.gap-2.justify-center.place-content-evenly
+    .w-1/4
+      - if @presenter.data[:friend_requests].any?
+        - external_requests = @presenter.data[:friend_requests]. \
+            select{ |f| f.user_id != Current.user.id }
+        - pending_requests = @presenter.data[:friend_requests] - external_requests
+        - if external_requests.any?
+          h2 Friend requests
+        - external_requests.each do |friendship|
+          .c-friendship
+            .c-friendship__identifier
+              = friendship.user.email_address
+            .c-friendship__actions
+              span<
+                = link_to accept_friendship_path(friendship),
+                  method: :post, data: { turbo_method: :post },
+                  class: "c-friendship__button-accept"
+                  span &check;
+              span<
+                = link_to reject_friendship_path(friendship),
+                  method: :post, data: { turbo_method: :post },
+                  class: "c-friendship__button-reject"
+                  span &#10005;
+        - if pending_requests.any?
+          h2 Pending requests
+          - pending_requests.each do |friendship|
+            p = friendship.friend.email_address
+        - else
+          p No pending requests
+      - else
+        p No friends requests
+      #friend-request.mx-auto.w-fit.pt-4
+        = form_tag(Current.user.friendships.build) do |form|
+          .flex
+            = text_field_tag :email_address,
+              {},
+              placeholder: "Email address",
+              required: true,
+              autofocus: true,
+              autocomplete: "off"
+            = submit_tag "Add friend",
+              class: "c-button c-button--cta-right"
+    .w-1/4
+      h2 My Friends
+      - @presenter.collection.each do |user|
+        .c-friendship
+          .c-friendship__identifier
+            = user.email_address

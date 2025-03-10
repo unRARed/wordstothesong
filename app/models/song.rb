@@ -1,0 +1,131 @@
+# == Schema Information
+#
+# Table name: songs
+#
+#  artist_id  :integer          not null
+#  created_at :datetime         not null
+#  ended_at   :datetime
+#  id         :integer          not null, primary key
+#  name       :string           not null
+#  paused_at  :datetime
+#  slug       :string
+#  started_at :datetime
+#  updated_at :datetime         not null
+#  user_id    :integer          not null
+#
+# Indexes
+#
+#  index_songs_on_artist_id  (artist_id)
+#  index_songs_on_slug       (slug) UNIQUE
+#  index_songs_on_user_id    (user_id)
+#
+
+class Song < ApplicationRecord
+  REMOTE_HOST = "http://localhost:3000"
+  belongs_to :user
+  belongs_to :artist
+
+  delegate :name, to: :artist, prefix: true
+
+  has_many :suggestions
+  has_many :lines
+  has_many :turns,
+    through: :suggestions
+
+  validates :slug, presence: true, uniqueness: true
+
+  before_validation :set_slug
+
+  accepts_nested_attributes_for :lines
+
+  def self.transcribe_mp3s
+    songs = Dir.glob("/Volumes/Data/media/music/**/*.mp3")
+    songs.each do |path_to_mp3|
+      mp3_file = File.open(path_to_mp3, "rb")
+      tag = ID3Tag.read(mp3_file)
+      puts "Checking #{tag.artist} - #{tag.title}"
+      artist_response = send_post_request(
+        "#{REMOTE_HOST}/artists/generate",
+        { artist: { name: tag.artist } }.to_json
+      )
+      artist = Artist.
+        find(JSON.parse(artist_response.body)["id"])
+      puts "Transcribing #{artist.name} - #{tag.title}"
+      path_prefix = "#{Rails.root}"
+      system(
+        "cd #{path_prefix}/scripts/whisper.cpp && " \
+          "./build/bin/whisper-cli " \
+          "-m models/ggml-medium.bin " \
+          "-l english --suppress-nst " \
+          "--no-prints " \
+          "--output-json " \
+          "-f \"#{path_to_mp3}\" " \
+          "--output-file #{path_prefix}/tmp/words"
+      )
+      output = JSON.load(
+        File.open("#{path_prefix}/tmp/words.json")
+      )
+      song_response = send_post_request(
+        "#{REMOTE_HOST}/songs/generate", { song: {
+          artist_id: artist.id,
+          name: tag.title,
+          lines_attributes: output["transcription"].
+            map { {
+              content: _1["text"].strip,
+              user_id: User.first.id
+            }
+          }
+        }
+      }.to_json)
+    end
+  end
+
+  def suggestion_for(user)
+    suggestions.find_by(user: user)
+  end
+
+  def info
+    {
+      suggestion_count: suggestions.count,
+      player_up: turns.last ?
+        turns.last.user.email_address :
+        "Not started",
+    }
+  end
+
+  def start
+    if suggestions.count < 2
+      raise StandardError.
+        new("Song must have at least 2 players.")
+    end
+    update!(started_at: Time.current)
+    suggestions.sample.turns.create!
+  end
+
+  def is_started? = started_at.present?
+  def to_param = slug
+
+  def self.send_post_request(url, body)
+    uri = URI(url)
+    req = Net::HTTP::Post.new(uri)
+    req.body = body
+    req.content_type = "application/json"
+
+    Net::HTTP.start(uri.hostname, uri.port) do |http|
+      http.request(req)
+    end
+  end
+
+private
+
+  def set_slug
+    # return if persisted?
+
+    # ensure slug is unique
+    # if self.slug.blank? || Song.find_by(slug: self.slug)
+      self.slug = 12.times.map { ("a".."z").to_a.sample }.join
+    # end
+    self.slug = "#{artist_name.parameterize}-" \
+      "#{name.parameterize}-#{slug}".downcase
+  end
+end

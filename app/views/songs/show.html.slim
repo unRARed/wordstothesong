@@ -1,0 +1,10 @@
+section.mx-auto.w-4xl
+  .center
+    h1 = @song.name
+    h2 = @song.artist_name
+  p
+    pre
+      - @song.lines.each do |line|
+        = line.content
+        - if line != @song.lines.last
+          br

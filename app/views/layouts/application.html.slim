@@ -1,0 +1,59 @@
+doctype html
+html
+  head
+    title = content_for(:title) || "Words to the Song"
+    meta name="viewport" content="width=device-width,initial-scale=1"
+    meta name="apple-mobile-web-app-capable" content="yes"
+    meta name="mobile-web-app-capable" content="yes"
+    = csrf_meta_tags
+    = csp_meta_tag
+
+    = yield :head
+
+    ruby:
+      # Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!)
+      #= tag.link rel: "manifest", href: pwa_manifest_path(format: :json)
+
+    link rel="icon" href="/icon.png" type="image/png"
+    link rel="icon" href="/icon.svg" type="image/svg+xml"
+    link rel="apple-touch-icon" href="/icon.png"
+
+    = stylesheet_link_tag "tailwind", "data-turbo-track": "reload"
+    = stylesheet_link_tag :app, "data-turbo-track": "reload"
+    = javascript_importmap_tags
+
+  body
+    header.c-db-layout-header
+      .mx-auto.px-2
+        nav class="flex justify-between items-center"
+          a href="/" class="text-2xl font-bold"
+            | Words to the Song
+          div
+            - if authenticated?
+              span<
+                = link_to friendships_path, class: "text-blue-500"
+                  - if Current.user.requests_of_friendship.any?
+                    small>
+                      | (new!)
+                  span Friends
+              span<
+                = link_to "New Song", new_song_path,
+                  class: "text-blue-500"
+              span.text-gray-300<
+                | |
+              a(
+                href="/session" method="delete"
+                data-turbo-method="delete" class="text-blue-500"
+              )
+                span< Log out
+            - else
+              a href="/session/new" class="text-blue-500"
+                | Sign in
+
+    main.c-db-layout-main
+      - flash.each do |type, message|
+        div class="c-flash c-flash--#{type}"
+          .mx-auto.px-2 = message
+      = content_for?(:song) ? yield(:song) : yield
+    footer.c-db-layout-footer
+      p &copy; #{Time.current.year} Words to the Song

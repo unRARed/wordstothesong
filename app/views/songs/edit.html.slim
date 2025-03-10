@@ -1,0 +1,23 @@
+.flex.gap-2
+  div
+    h3 Players In
+    - @presenter.collection.each do |user|
+      .c-friendship
+        .c-friendship__identifier
+          = user.email_address
+
+  div
+    h3 Friends to Add
+    - if @presenter.data[:friends].any?
+      - @presenter.collection.each do |user|
+        .c-friendship
+          .c-friendship__identifier
+            = user.email_address
+          .c-friendship__actions
+            span<
+              = link_to add_user_song_path(user_id: user),
+                method: :post, data: { turbo_method: :post },
+                class: "c-friendship__button-accept"
+                span &check;
+    - else
+      p No friends to add

@@ -1,0 +1,19 @@
+.c-db-song__header
+  p
+    strong Suggestions: #{song.info[:suggestion_count]}
+    - if song.is_started?
+      br
+      strong Player up: #{song.info[:player_up]}
+  - if policy(song).start?
+    = button_to "Start", start_song_path(song),
+      class: "c-button", method: :patch
+  h3
+    - if current_page?(song_path(song))
+      - if policy(song).update?
+        = link_to song.slug, edit_song_path(song),
+          class: "text-blue-500"
+      - else
+        span = song.slug
+    - elsif current_page?(edit_song_path(song))
+      = link_to song.slug, song_path(song),
+        class: "text-blue-500"

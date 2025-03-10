@@ -1,0 +1,25 @@
+@layer components {
+  .c-friendship {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+
+    background-color: #f8f9fa;
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+
+    .c-friendship__identifier {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .c-friendship__button-accept {
+      color: #28a745;
+      font-size: 1.5rem;
+    }
+    .c-friendship__button-reject {
+      color: #dc3545;
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+  }
+}

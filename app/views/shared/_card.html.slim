@@ -1,0 +1,38 @@
+- card_wrapper = "c-db-card c-db-card--#{card.type}"
+- if local_assigns[:is_face_down]
+  - card_wrapper += " c-db-card--face-down"
+- if local_assigns[:is_actionable]
+  - card_wrapper += " c-db-card--actionable"
+- if local_assigns[:is_large]
+  - card_wrapper += " c-db-card--large"
+
+- if local_assigns[:is_face_down]
+  div class="#{card_wrapper}"
+    .c-db-card__content
+- else
+  div class="#{card_wrapper}"
+    .c-db-card__content
+      .c-db-card__top-info
+        .c-db-card__name = card.name
+        .c-db-card__cost = card.cost
+      .c-db-card__image
+        = image_tag card.image_path, alt: card.name
+      .c-db-card__type = card.type
+      .c-db-card__copy
+        .c-db-card__copy__text
+          .c-db-card__copy__text__primary
+            - if card.exchange_value > 0
+              p
+                strong> Exchange Value:
+                = card.exchange_value
+          == card.text
+      .c-db-card__bottom-info
+        .c-db-card__wisdom
+          = image_tag "chef-wisdom-icon.png",
+            alt: "Wisdom", class: "c-db-card__icon"
+          span< = card.wisdom
+    - unless local_assigns[:is_staged]
+      = link_to "", look_song_path(@song,
+        params: { card_identifier: card.identifier }),
+        class: "u-absolute-layer",
+        data: { turbo_frame: "look" }

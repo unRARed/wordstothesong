@@ -1,0 +1,7 @@
+- content_for :song do
+  .c-db-song
+    - if @song.present? && @song.persisted?
+      = render partial: 'songs/header',
+        locals: { song: @song }
+    = yield
+= render template: "layouts/application"

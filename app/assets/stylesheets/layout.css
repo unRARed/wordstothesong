@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .c-db-layout-main {
+    @apply mx-auto;
+  }
+  .c-db-layout-header {
+    background-color: #ffe994;
+    padding-top: 0.3rem;
+    padding-bottom: 0.3rem;
+  }
+  .c-db-layout-footer {
+    text-align: center;
+    padding-top: 0.3rem;
+    padding-bottom: 0.3rem;
+  }
+}
