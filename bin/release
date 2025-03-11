@@ -1,0 +1,2 @@
+./bin/rails db:prepare
+rake -s sitemap:refresh

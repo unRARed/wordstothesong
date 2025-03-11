@@ -1,5 +1,6 @@
 source "https://rubygems.org"
 
+ruby "3.4.1"
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 8"
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
@@ -47,8 +48,15 @@ gem "positioning"
 
 # App-specific gems
 gem "slim-rails"
+# authorization
 gem "pundit"
+# search
 gem "ransack"
+# pagination
+gem "kaminari"
+# seo
+gem "sitemap_generator"
+gem "aws-sdk-s3", require: false
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
@@ -62,9 +70,9 @@ group :development, :test do
 
   gem "rspec-rails"
   gem "factory_bot_rails"
-  gem 'faker',
-    :git => 'https://github.com/faker-ruby/faker.git',
-    :branch => 'main'
+  gem "faker",
+    :git => "https://github.com/faker-ruby/faker.git",
+    :branch => "main"
   gem "capybara"
   gem "byebug"
   gem "simplecov", require: false

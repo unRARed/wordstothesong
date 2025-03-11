@@ -1,0 +1,12 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  /* @media (prefers-color-scheme: dark) { */
+  /*   a, a:visited, a:active { */
+  /*     /1* sea-green light *1/ */
+  /*     color: #17dde7; */
+  /*   } */
+  /* } */
+}

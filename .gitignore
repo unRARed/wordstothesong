@@ -29,6 +29,8 @@
 !/tmp/storage/.keep
 
 /public/assets
+/public/sitemaps
+/public/sitemap*.xml.gz
 
 # Ignore master key for decrypting credentials and more.
 /config/master.key
@@ -48,4 +50,10 @@ coverage
 # mine
 scripts/whisper.cpp
 
+/app/data/*
+!/app/data/.keep
+
 /config/credentials/production.key
+
+# for tracking generated lyrics
+generated.txt

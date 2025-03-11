@@ -50,12 +50,15 @@ class Song < ApplicationRecord
     songs.each do |path_to_mp3|
       mp3_file = File.open(path_to_mp3, "rb")
       tag = ID3Tag.read(mp3_file)
+      song_identifier = "#{tag.artist} - #{tag.title}"
+      next if check_generation(song_identifier)
+
       artist_response = send_post_request(
         "#{REMOTE_HOST}/artists/generate",
         { artist: { name: tag.artist } }.to_json
       )
       unless artist_id = JSON.parse(artist_response.body)["id"]
-        puts "Something went wrong creating #{tag.artist}"
+        puts "Something went wrong creating #{song_identifier}"
         next
       end
       path_prefix = "#{Rails.root}"
@@ -66,7 +69,8 @@ class Song < ApplicationRecord
         }
       }.to_json)
       if song_response.code == "200"
-        puts "#{tag.artist} - #{tag.title} already exists"
+        puts "#{song_identifier} already exists"
+        note_generation(song_identifier)
         next
       end
       puts "Transcribing #{tag.artist} - #{tag.title}"
@@ -97,6 +101,21 @@ class Song < ApplicationRecord
       }.to_json)
       song_response
     end
+  end
+
+  def self.note_generation(song_name)
+    File.open(Rails.root.join("generated.txt"), "a") do |file|
+      file.write(song_name + "\n")
+    end
+  end
+
+  def self.check_generation(song_name)
+    File.open(Rails.root.join("generated.txt"), "r") do |file|
+      file.each_line do |line|
+        return true if line.include?(song_name)
+      end
+    end
+    false
   end
 
   def full_name

@@ -41,4 +41,11 @@ Rails.application.routes.draw do
       post "reject"
     end
   end
+
+  base_sitemap_url = "https://unrared-storage." \
+    "fly.storage.tigris.dev/sitemaps"
+  get "sitemap.xml",
+    to: redirect("#{base_sitemap_url}/sitemap.xml")
+  get "sitemap:number.xml",
+    to: redirect("#{base_sitemap_url}/sitemap%{number}.xml")
 end

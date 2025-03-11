@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  header {
+    @apply pt-4 pb-4;
+  }
+  /* @media (prefers-color-scheme: dark) { */
+  /*   section { */
+  /*     @apply pt-4 pb-4; */
+
+  /*     + section:nth-child(even) { */
+  /*       /1* sea-green *1/ */
+  /*       background-color: #1a4446; */
+  /*     } */
+  /*   } */
+  /* } */
+}

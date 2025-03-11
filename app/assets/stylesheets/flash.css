@@ -8,7 +8,7 @@
     border-radius: 0.25rem;
     text-align: center;
 
-    &.c-flash--notice { background-color: #a7e7ff; }
-    &.c-flash--alert { background-color: #ff8c8c; }
+    &.c-flash--notice { background-color: #126787; }
+    &.c-flash--alert { background-color: #b63636; }
   }
 }

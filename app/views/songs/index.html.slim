@@ -1,23 +1,35 @@
-section.mx-auto.w-4xl
-  .center
-    table.table.table-xs
-      thead
-        tr
-          th
-            = sort_link(@search, :artists_name) do
-              span Artist
-          th
-            = sort_link(@search, :name) do
-              span Song
-      tbody
-        - @songs.group_by(&:artist_name).each do |name, songs|
-          tr
-            td colspan="2"
-              h2 = name
-            - songs.each do |song|
+- if has_searched?
+  section
+    .mx-auto.w-4xl.text-center
+      h2 = "Search results for: #{@search.name_or_artist_name_cont}"
+      .flex.justify-around
+        = paginate @songs
+  section
+    .mx-auto.w-4xl
+        table.table.table-xs
+          thead
+            tr
+              th
+                = sort_link(@search, :artists_name) do
+                  span Artist
+              th
+                = sort_link(@search, :name) do
+                  span Song
+          tbody
+            - @songs.group_by(&:artist_name).each do |name, songs|
               tr
-                td
-                  = name
-                td
-                  = link_to song_path(song)
-                    = song.full_name
+                td colspan="2"
+                  h2 = name
+                - songs.each do |song|
+                  tr
+                    td
+                      = name
+                    td
+                      = link_to song_path(song)
+                        = song.full_name
+- else
+  section
+    .mx-auto.w-4xl.text-center
+      h2 Search for a Song
+      p Use the search bar above to find a song. There are
+        currently #{Song.count} songs in the database.

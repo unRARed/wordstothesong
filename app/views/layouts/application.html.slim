@@ -23,6 +23,10 @@ html
     = javascript_importmap_tags
 
   body
+    - flash.each do |type, message|
+      section
+        div class="c-flash c-flash--#{type}"
+          .mx-auto.px-2 = message
     header.c-db-layout-header
       .mx-auto.px-2
         nav class="flex justify-between items-center"
@@ -30,7 +34,7 @@ html
             a href="/" class="text-2xl font-bold"
               | Words to the Song
             p.text-xs.text-gray-500
-              a href="about" class="text-blue-500"
+              = link_to about_path
                 | #{Song.count} poorly transcribed songs.
           = search_form_for \
             @search || Song.ransack(params[:search]),
@@ -41,40 +45,33 @@ html
             .join
               = f.search_field :name_or_artist_name_cont,
                 class: 'input join-item'
-              = f.submit nil, class: 'btn join-item'
+              button.btn.btn-primary.join-item
+                | Search
           div
             span<>
-              = link_to "Songs", songs_path,
-                class: "text-blue-500"
-            span<>
-              = link_to "About", about_path,
-                class: "text-blue-500"
+              = link_to "Songs", songs_path
             - if authenticated?
               span<
-                = link_to friendships_path, class: "text-blue-500"
+                = link_to friendships_path
                   - if Current.user.requests_of_friendship.any?
                     small>
                       | (new!)
                   span Friends
               span<
-                = link_to "New Song", new_song_path,
-                  class: "text-blue-500"
+                = link_to "New Song", new_song_path
               span.text-gray-300<
                 | |
               a(
                 href="/session" method="delete"
-                data-turbo-method="delete" class="text-blue-500"
+                data-turbo-method="delete"
               )
                 span< Log out
             - else
               span<>
                 | |
-              a href="/session/new" class="text-blue-500" Sign in
+              a href="/session/new" Sign in
 
     main.c-db-layout-main
-      - flash.each do |type, message|
-        div class="c-flash c-flash--#{type}"
-          .mx-auto.px-2 = message
       = content_for?(:song) ? yield(:song) : yield
     footer.c-db-layout-footer
       p &copy; #{Time.current.year} Words to the Song

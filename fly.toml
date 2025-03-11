@@ -10,6 +10,9 @@ console_command = '/rails/bin/rails console'
 
 [build]
 
+[deploy]
+  release_command = "./bin/release"
+
 [env]
   PORT = '8080'
 
