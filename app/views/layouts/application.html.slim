@@ -1,10 +1,10 @@
 doctype html
 html
   head
-    title = content_for(:title) || "Words to the Song"
-    meta name="viewport" content="width=device-width,initial-scale=1"
+    = display_meta_tags site: "Words to the Song"
     meta name="apple-mobile-web-app-capable" content="yes"
     meta name="mobile-web-app-capable" content="yes"
+    meta name="viewport" content="width=device-width, initial-scale=1.0"
     = csrf_meta_tags
     = csp_meta_tag
 
@@ -29,48 +29,7 @@ html
           .mx-auto.px-2 = message
     header.c-db-layout-header
       .mx-auto.px-2
-        nav class="flex justify-between items-center"
-          div
-            a href="/" class="text-2xl font-bold"
-              | Words to the Song
-            p.text-xs.text-gray-500
-              = link_to about_path
-                | #{Song.count} poorly transcribed songs.
-          = search_form_for \
-            @search || Song.ransack(params[:search]),
-            url: songs_path,
-            html: { class: 'fieldset w-xs' } \
-          do |f|
-            - # = f.label :name_or_artists_name_cont
-            .join
-              = f.search_field :name_or_artist_name_cont,
-                class: 'input join-item'
-              button.btn.btn-primary.join-item
-                | Search
-          div
-            span<>
-              = link_to "Songs", songs_path
-            - if authenticated?
-              span<
-                = link_to friendships_path
-                  - if Current.user.requests_of_friendship.any?
-                    small>
-                      | (new!)
-                  span Friends
-              span<
-                = link_to "New Song", new_song_path
-              span.text-gray-300<
-                | |
-              a(
-                href="/session" method="delete"
-                data-turbo-method="delete"
-              )
-                span< Log out
-            - else
-              span<>
-                | |
-              a href="/session/new" Sign in
-
+        = render partial: 'shared/navbar'
     main.c-db-layout-main
       = content_for?(:song) ? yield(:song) : yield
     footer.c-db-layout-footer

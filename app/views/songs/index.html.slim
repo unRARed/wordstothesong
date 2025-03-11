@@ -1,11 +1,11 @@
 - if has_searched?
-  section
-    .mx-auto.w-4xl.text-center
+  section.area
+    .container.text-center
       h2 = "Search results for: #{@search.name_or_artist_name_cont}"
       .flex.justify-around
         = paginate @songs
-  section
-    .mx-auto.w-4xl
+  section.area
+    .container.text-center
         table.table.table-xs
           thead
             tr
@@ -28,8 +28,8 @@
                       = link_to song_path(song)
                         = song.full_name
 - else
-  section
-    .mx-auto.w-4xl.text-center
+  section.area
+    .container.text-center
       h2 Search for a Song
       p Use the search bar above to find a song. There are
         currently #{Song.count} songs in the database.

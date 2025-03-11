@@ -118,6 +118,13 @@ class Song < ApplicationRecord
     false
   end
 
+  def to_meta_tags
+    {
+      title: full_name
+      # description: TODO
+    }
+  end
+
   def full_name
     "#{artist_name} - #{name}"
   end

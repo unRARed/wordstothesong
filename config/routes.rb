@@ -12,7 +12,7 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   # Defines the root path route ("/")
-  root "static#index"
+  root "songs#index"
   get "about", to: "static#about"
 
   get "signup", to: "registrations#new"

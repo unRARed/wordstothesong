@@ -3,36 +3,19 @@
 @tailwind utilities;
 
 @layer components {
-  .c-db-song {
-    /* .c-db-song__header { */
-    /*   display: flex; */
-    /*   justify-content: right; */
-    /*   align-items: center; */
-    /*   gap: 1rem; */
-    /*   padding-left: 0.5rem; */
-    /*   padding-right: 0.5rem; */
-    /*   border-top: 1px solid #68baff; */
-    /* } */
+  .song {
+    word-wrap: break-word;
+    max-width: 1280px;
 
-    /* .c-db-song__main { */
-    /*   display: flex; */
-    /*   justify-content: right; */
-    /*   gap: 2rem; */
-    /* } */
-
-    /* .c-db-song__main__shared { */
-    /*   flex-grow: 3; */
-    /* } */
-    /* [class^="c-db-song__"] { */
-    /*   padding-top: 1rem; */
-    /*   padding-bottom: 1rem; */
-    /* } */
-    /* .c-db-song__main__player { */
-    /*   border-top: 1px solid #333 !important; */
-    /*   margin-top: 1.5rem; */
-    /* } */
-    /* .c-db-song__aside { */
-    /*   flex-grow: 1; */
-    /* } */
+    pre {
+      padding: 0.5rem;
+      white-space: pre-wrap;
+      font-size: 0.8rem;
+      border-radius: 0.35rem;
+      + pre {
+        margin-top: 0.35rem;
+      }
+      background-color: #171a22;
+    }
   }
 }

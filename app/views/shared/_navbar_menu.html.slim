@@ -1,0 +1,32 @@
+ruby:
+  # li
+  #   = link_to "Songs", songs_path
+  # li
+  #   details
+  #     summary Parent
+  #     ul class="p-2"
+  #       li
+  #         a Submenu 1
+  #       li
+  #         a Submenu 2
+li
+  = link_to "About", about_path
+- if authenticated?
+  li
+    = link_to "Submit a Song", new_song_path
+  li
+    = link_to friendships_path
+      - if Current.user.requests_of_friendship.any?
+        small>
+          | (new!)
+      span My Friends
+  li
+    a(
+      href="/session" method="delete"
+      data-turbo-method="delete"
+    )
+      span< Log out
+- else
+  li
+    = link_to "Sign in", "/session/new"
+

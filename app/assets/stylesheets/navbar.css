@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer components {
+  @media (max-width: 768px) {
+    .navbar {
+      flex-direction: column;
+    }
+    .navbar-start,
+    .navbar-center,
+    .navbar-end {
+      width: 100% !important;
+    }
+    .navbar-center,
+    .navbar-end {
+      justify-content: unset !important;
+      > * {
+        width: 100%;
+      }
+    }
+    .branding {
+      margin-left: 1rem;
+    }
+    .navbar-end {
+      form {
+        margin-top: 1rem;
+        width: 100% !important;
+        input {
+          width: 100% !important;
+        }
+      }
+    }
+  }
+}

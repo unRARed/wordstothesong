@@ -16,4 +16,11 @@
   /*     } */
   /*   } */
   /* } */
+  .area {
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+  }
+  .container {
+    margin: 0 auto;
+  }
 }

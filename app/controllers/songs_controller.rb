@@ -11,6 +11,7 @@ class SongsController < ApplicationController
     :show, :edit, :update, :destroy,
     :add_user, :start, :look
   ]
+  before_action -> { set_meta_tags @song }, only: [ :show ]
 
   layout "song"
 
