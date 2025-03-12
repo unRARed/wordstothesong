@@ -15,8 +15,6 @@ gem "importmap-rails"
 gem "turbo-rails"
 # Hotwire's modest JavaScript framework [https://stimulus.hotwired.dev]
 gem "stimulus-rails"
-# Use Tailwind CSS [https://github.com/rails/tailwindcss-rails]
-gem "tailwindcss-rails"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
 
@@ -50,6 +48,7 @@ gem "positioning"
 gem "slim-rails"
 # authorization
 gem "pundit"
+gem "pundit-before"
 # search
 gem "ransack"
 # pagination
@@ -58,6 +57,13 @@ gem "kaminari"
 gem "sitemap_generator"
 gem "aws-sdk-s3", require: false
 gem "meta-tags"
+# admin
+#gem "rails_admin", github: "railsadminteam/rails_admin", branch: "3.1-stable"
+gem "rails_admin"
+# tailwind
+gem "cssbundling-rails"
+# dockerfile for fly.io
+gem "dockerfile-rails", ">= 1.7", :group => :development
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
@@ -85,6 +91,4 @@ group :development do
   gem "annotate"
   gem "id3tag"
 end
-
-
-gem "dockerfile-rails", ">= 1.7", :group => :development
+gem "cssbundling-rails"

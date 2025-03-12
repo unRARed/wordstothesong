@@ -78,4 +78,18 @@ class User < ApplicationRecord
       )
     )
   end
+
+  rails_admin do
+    list do
+      field :email_address
+      field :is_admin
+    end
+
+    edit do
+      field :email_address do
+        required true
+      end
+      field :is_admin
+    end
+  end
 end

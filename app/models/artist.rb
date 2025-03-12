@@ -16,11 +16,24 @@
 
 class Artist < ApplicationRecord
   belongs_to :user
-  has_many :songs
+  has_many :songs, inverse_of: :artist
 
   validates :name, presence: true, uniqueness: true
 
-    def self.ransackable_attributes(auth_object = nil)
-      [ "name" ]
+  def self.ransackable_attributes(auth_object = nil)
+    [ "name" ]
+  end
+
+  rails_admin do
+    list do
+      field :name
     end
+
+    edit do
+      field :name do
+        required true
+      end
+      field :songs
+    end
+  end
 end

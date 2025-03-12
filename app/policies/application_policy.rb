@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class ApplicationPolicy
+  include Pundit::Before
+
   attr_reader :user, :record
 
   def initialize(user, record)
@@ -8,33 +10,24 @@ class ApplicationPolicy
     @record = record
   end
 
-  def index?
-    false
-  end
+  before :check_admin
 
-  def show?
-    false
-  end
+  def index? = false
+  def show? = false
+  def create? = false
+  def new? = false
+  def update? =  false
+  def edit? = false
+  def destroy? = false
 
-  def create?
-    false
-  end
-
-  def new?
-    create?
-  end
-
-  def update?
-    false
-  end
-
-  def edit?
-    update?
-  end
-
-  def destroy?
-    false
-  end
+  # Rails Admin Actions
+  def dashboard? = false
+  def export? = false
+  def bulk_delete? = false
+  def delete? = false
+  def show_in_app? = false
+  # def history_index? = false
+  # def history_show? = false
 
   class Scope
     def initialize(user, scope)
@@ -43,12 +36,24 @@ class ApplicationPolicy
     end
 
     def resolve
-      raise NoMethodError,
-        "You must define #resolve in #{self.class}"
+      unless user.is_admin?
+        raise(
+          Pundit::NotAuthorizedError,
+          "I don't think you're allowed to do that."
+        )
+      end
+
+      scope.all
     end
 
     private
 
     attr_reader :user, :scope
+  end
+
+private
+
+  def check_admin
+    allow! if user.is_admin?
   end
 end

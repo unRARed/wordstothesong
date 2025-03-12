@@ -5,6 +5,11 @@ class ApplicationController < ActionController::Base
 
   after_action :verify_pundit_authorization
 
+  rescue_from Pundit::NotAuthorizedError do
+    redirect_to main_app.root_path,
+      alert: "I don't think you're allowed to do that."
+  end
+
   def verify_pundit_authorization
     if action_name == "index"
       verify_policy_scoped

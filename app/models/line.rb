@@ -5,6 +5,8 @@ class Line < ApplicationRecord
   belongs_to :user
   belongs_to :suggestion, optional: true, dependent: :destroy
 
+  has_one :artist, through: :song
+
   positioned on: :song
 
   enum :for, {
@@ -23,5 +25,24 @@ class Line < ApplicationRecord
   def shuffle
     self[:content] = identifiers.shuffle.to_json
     self.save
+  end
+
+  rails_admin do
+    list do
+      field :artist do
+        column_width 200
+      end
+
+      field :song do
+        column_width 200
+      end
+      field :content
+    end
+
+    edit do
+      field :content do
+        required true
+      end
+    end
   end
 end

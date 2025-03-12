@@ -12,6 +12,9 @@ ruby:
 li
   = link_to "About", about_path
 - if authenticated?
+  - if Current.user.is_admin?
+    li
+      = link_to "Admin", rails_admin_path
   li
     = link_to "Submit a Song", new_song_path
   li

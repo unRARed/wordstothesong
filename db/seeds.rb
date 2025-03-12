@@ -7,7 +7,13 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
-puts "Creating 4 users"
+puts "Creating admin user"
+FactoryBot.create(:user,
+  email_address: "admin#{num}@example.com",
+  password: "password",
+  is_admin: true
+)
+puts "Creating 4 regular users"
 4.times do |num|
   user = FactoryBot.create(:user,
     email_address: "user#{num}@example.com",

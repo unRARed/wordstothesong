@@ -176,16 +176,34 @@ class Song < ApplicationRecord
     conn.request(req)
   end
 
+  rails_admin do
+    list do
+      field :artist do
+        column_width 300
+      end
+      field :name
+    end
+
+    edit do
+      field :name do
+        required true
+      end
+      field :artist do
+        required true
+      end
+      field :user do
+        required true
+      end
+    end
+  end
+
 private
 
   def set_slug
-    # return if persisted?
+    return if persisted?
 
-    # ensure slug is unique
-    # if self.slug.blank? || Song.find_by(slug: self.slug)
-      self.slug = 12.times.map { ("a".."z").to_a.sample }.join
-    # end
+    self.slug = 12.times.map { ("a".."z").to_a.sample }.join
     self.slug = "#{artist_name.parameterize}-" \
-      "#{name.parameterize}-#{slug}".downcase
+      "#{name.parameterize}-#{self.slug}".downcase
   end
 end

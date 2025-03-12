@@ -57,3 +57,5 @@ scripts/whisper.cpp
 
 # for tracking generated lyrics
 generated.txt
+
+node_modules
