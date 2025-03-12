@@ -36,7 +36,7 @@ class ApplicationPolicy
     end
 
     def resolve
-      unless user.is_admin?
+      unless user&.is_admin?
         raise(
           Pundit::NotAuthorizedError,
           "I don't think you're allowed to do that."
@@ -54,6 +54,6 @@ class ApplicationPolicy
 private
 
   def check_admin
-    allow! if user.is_admin?
+    allow! if user&.is_admin?
   end
 end
