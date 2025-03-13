@@ -53,6 +53,8 @@ gem "pundit-before"
 gem "ransack"
 # pagination
 gem "kaminari"
+# youtube API
+gem 'yt', '~> 0.34.0'
 # seo
 gem "sitemap_generator"
 gem "aws-sdk-s3", require: false

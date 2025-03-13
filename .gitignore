@@ -49,6 +49,7 @@ coverage
 
 # mine
 scripts/whisper.cpp
+scripts/ytdl-mp3
 
 /app/data/*
 !/app/data/.keep

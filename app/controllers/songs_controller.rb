@@ -76,6 +76,10 @@ class SongsController < ApplicationController
     end
   end
 
+  def search_and_generate
+    Song.generate_from_local(params)
+  end
+
   def add_user
     @song = Song.find_by(slug: params[:slug])
     authorize @song

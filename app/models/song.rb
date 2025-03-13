@@ -23,6 +23,7 @@
 class Song < ApplicationRecord
   #REMOTE_HOST = "http://localhost:3000"
   REMOTE_HOST = "https://wordstothesong.com"
+  YTDL_ROOT = "#{Rails.root}/scripts/ytdl-mp3"
   belongs_to :user
   belongs_to :artist
 
@@ -38,81 +39,163 @@ class Song < ApplicationRecord
   before_validation :set_slug
 
   accepts_nested_attributes_for :lines
-  def self.ransackable_attributes(auth_object = nil)
-    [ "name" ]
-  end
-  def self.ransackable_associations(auth_object = nil)
-    [ "artist", "lines" ]
+
+  def self.ransackable_attributes(auth_object = nil) = [ "name" ]
+
+  def self.ransackable_associations(auth_object = nil) = [ "artist", "lines" ]
+
+  def self.find_youtube_url(name, artist_name)
+    videos = Yt::Collections::Videos.new
+    safe_artist_name = Shellwords.escape(artist_name)
+    safe_name = Shellwords.escape(name)
+    if (
+      video = videos.where(
+        q: "#{safe_artist_name} #{safe_name} music -live -cover | " \
+          "#{safe_artist_name} #{safe_name} lyrics -live -cover",
+        safe_search: "none"
+      ).first
+    )
+      return "https://youtu.be/#{video.id}"
+    end
+
+    raise StandardError,
+      "No video was found for #{safe_artist_name} #{safe_name}"
   end
 
-  def self.transcribe_mp3s
-    songs = Dir.glob("/Volumes/Data/media/music/**/*.mp3")
-    songs.each do |path_to_mp3|
-      mp3_file = File.open(path_to_mp3, "rb")
-      tag = ID3Tag.read(mp3_file)
-      song_identifier = "#{tag.artist} - #{tag.title}"
-      next if check_generation(song_identifier)
+  def self.download_from_youtube(url)
+    # Remove any orphaned mp3s first
+    system("rm #{YTDL_ROOT}/*.mp3")
+    system("ytdl-mp3 -o #{YTDL_ROOT} '#{url}'")
+    system("mv #{YTDL_ROOT}/*.mp3 #{YTDL_ROOT}/download.mp3")
+  end
 
-      artist_response = send_post_request(
-        "#{REMOTE_HOST}/artists/generate",
-        { artist: { name: tag.artist } }.to_json
-      )
-      unless artist_id = JSON.parse(artist_response.body)["id"]
-        puts "Something went wrong creating #{song_identifier}"
-        next
-      end
-      path_prefix = "#{Rails.root}"
-      song_response = send_get_request(
-        "#{REMOTE_HOST}/songs/exist", { song: {
-          artist_id: artist_id,
-          name: tag.title
-        }
-      }.to_json)
-      if song_response.code == "200"
-        puts "#{song_identifier} already exists"
-        note_generation(song_identifier)
-        next
-      end
+  # Loads given path_to_mp3 with whisper.cpp, transcribes it
+  # and saves to ./tmp/words in the Rails Root.
+  #
+  # @param path_to_mp3 - full path to mp3 file to transcribe.
+  # @param id - for saving the tmp json / so we don't mix-match
+  #
+  def self.transcribe(path_to_mp3, id = "words")
+    system(
+      "cd #{Rails.root}/scripts/whisper.cpp && " \
+        "./build/bin/whisper-cli " \
+        "-m models/ggml-medium.en.bin " \
+        "-l english --suppress-nst " \
+        "--no-prints " \
+        "--output-json " \
+        "-f \"#{path_to_mp3}\" " \
+        "--output-file #{Rails.root}/tmp/#{id}"
+    )
+  end
+
+  # The compiled process of converting a name
+  # and artist into transcribed lyrics.
+  #
+  # @param :params - the Rails params object from the Controller
+  #
+  def self.generate_from_local(params)
+    video_url = Song.find_youtube_url(params[:name], params[:artist_name])
+    Song.download_from_youtube(video_url)
+    Song.transcribe("#{YTDL_ROOT}/download.mp3", video_url.parameterize)
+    Song.post_from_local(
+      "#{YTDL_ROOT}/download.mp3",
+      user_id: params[:user_id],
+      lines_identifier: video_url.parameterize
+    )
+  end
+
+  # Given a path_to_mp3 and various :options, posts data to
+  # the Words to the Song API endpoints for finding or creating
+  # an Artist, Song and lines to it.
+  #
+  # @param path_to_mp3 - that path the file to provide the ID3 tagging.
+  # @param options
+  #   -> user_id - the ID on the remote system to associate to the data
+  #   -> lines_identifier - the file name of the JSON file containing lyrics
+  #   -> is_pretranscribed - whether we still need to transcribe or not
+  #
+  def self.post_from_local(path_to_mp3, options = {})
+    options = {
+      user_id: 1,
+      lines_identifier: "words",
+      is_pretranscribed: true
+    }.merge(options)
+    mp3_file = File.open(path_to_mp3, "rb")
+    tag = ID3Tag.read(mp3_file)
+    song_identifier = "#{tag.artist} - #{tag.title}"
+    return if is_already_generated(song_identifier)
+
+    artist_response = send_post_request(
+      "#{REMOTE_HOST}/artists/generate",
+      { artist: { name: tag.artist } }.to_json
+    )
+    unless artist_id = JSON.parse(artist_response.body)["id"]
+      puts "Something went wrong creating #{song_identifier}"
+      return
+    end
+    path_prefix = "#{Rails.root}"
+    song_response = send_get_request(
+      "#{REMOTE_HOST}/songs/exist", { song: {
+        artist_id: artist_id,
+        name: tag.title
+      }
+    }.to_json)
+
+    if song_response.code == "200"
+      raise StandardError,
+        "No video was found for #{safe_artist_name} #{safe_name}"
+    end
+
+    unless options[:is_pretranscribed]
       puts "Transcribing #{tag.artist} - #{tag.title}"
-      system(
-        "cd #{path_prefix}/scripts/whisper.cpp && " \
-          "./build/bin/whisper-cli " \
-          "-m models/ggml-medium.bin " \
-          "-l english --suppress-nst " \
-          "--no-prints " \
-          "--output-json " \
-          "-f \"#{path_to_mp3}\" " \
-          "--output-file #{path_prefix}/tmp/words"
-      )
-      output = JSON.load(
-        File.open("#{path_prefix}/tmp/words.json")
-      )
-      song_response = send_post_request(
-        "#{REMOTE_HOST}/songs/generate", { song: {
-          artist_id: artist_id,
-          name: tag.title,
-          lines_attributes: output["transcription"].
-            map { {
-              content: _1["text"].strip,
-              user_id: User.first.id
-            }
+      Song.transcribe(path_to_mp3)
+    end
+
+    output = JSON.load(
+      File.open("#{path_prefix}/tmp/#{options[:lines_identifier]}.json")
+    )
+    song_response = send_post_request(
+      "#{REMOTE_HOST}/songs/generate", { song: {
+        artist_id: artist_id,
+        name: tag.title,
+        lines_attributes: output["transcription"].
+          map { {
+            content: _1["text"].strip,
+            user_id: User.first.id
           }
         }
-      }.to_json)
-      song_response
+      }
+    }.to_json)
+  end
+
+  # Iterates over the files matching :pattern and creates
+  # the data on the remote system.
+  #
+  def self.transcribe_library(pattern = "/Volumes/Data/media/music/**/*.mp3")
+    songs = Dir.glob(pattern)
+    songs.each do |path_to_mp3|
+      post_from_local(path_to_mp3)
+    rescue StandardError => e
+      note_generation(song_identifier)
+      next
     end
   end
 
-  def self.note_generation(song_name)
+  # Keeps track locally of files that have been processes
+  # to prevent duplication / same cpu cycles.
+  def self.note_generation(song_identifier)
     File.open(Rails.root.join("generated.txt"), "a") do |file|
-      file.write(song_name + "\n")
+      file.write(song_identifier + "\n")
     end
   end
 
-  def self.check_generation(song_name)
+  def self.is_already_generated(song_identifier)
     File.open(Rails.root.join("generated.txt"), "r") do |file|
       file.each_line do |line|
-        return true if line.include?(song_name)
+        if line.include?(song_identifier)
+          puts "#{song_identifier} already exists"
+          return true
+        end
       end
     end
     false
