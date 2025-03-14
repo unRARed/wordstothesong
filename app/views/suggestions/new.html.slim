@@ -1,0 +1,27 @@
+section.area
+  .container.px-3
+    .flex.justify-center.md:w-1/3.items-center.mx-auto
+      = form_with( \
+        model: @suggestion, url: suggestions_path, \
+        html: { class: 'fieldset w-full' } \
+      ) do |form|
+        = form.hidden_field :kind
+        fieldset.fieidset
+          = form.label  :song_name, "Artist",
+            class: 'fieldset-label'
+          = form.text_field :artist_name,
+            value: @suggestion.artist_name,
+            required: true, autofocus: true,
+            class: 'input w-full',
+            placeholder: "Weirld Al Yankovic"
+        fieldset.fieidset
+          = form.label :song_name, "Song",
+            class: 'fieldset-label'
+          = form.text_field :song_name,
+            value: @suggestion.song_name,
+            required: true, autofocus: true,
+            class: 'input w-full',
+            placeholder: "Like a Surgeon"
+        div.text-center
+          = form.submit "Let it be known",
+            class: "btn btn-primary mt-4"

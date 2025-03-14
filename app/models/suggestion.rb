@@ -16,21 +16,28 @@
 #
 
 class Suggestion < ApplicationRecord
-  belongs_to :song
+  belongs_to :song, optional: true
   belongs_to :user
-  has_many :turns
-
   has_many :lines
+  # has_many :turns
 
-  has_one :library_stack,
-    -> { where(for: :user_library) },
-    class_name: 'Line'
-  has_one :disline,
-    -> { where(for: :user_discard) },
-    class_name: 'Line'
-  has_one :hand_stack,
-    -> { where(for: :user_hand) },
-    class_name: 'Line'
+  validates :user_id, presence: true
+  validates :song_id, uniqueness: { scope: :user_id },
+    if: Proc.new { |s| s.song_id.present? }
 
-  validates :song_id, uniqueness: { scope: :user_id }
+  after_save :handle_suggestion
+
+  def post_local = SearchAndGenerateJob.perform_later(self)
+
+private
+
+  def handle_suggestion
+    case self.kind
+    when "generate"
+      self.post_local
+    else
+      raise NotImplementedError,
+        "Kind #{self.kind} not implemented"
+    end
+  end
 end

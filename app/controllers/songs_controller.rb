@@ -1,11 +1,12 @@
 class SongsController < ApplicationController
   # This is not ideal longer term
   skip_before_action :verify_authenticity_token,
-    only: :generate
-  skip_before_action :require_authentication,
-    only: [:generate, :exist, :index, :show]
+    only: [ :generate, :search_and_generate ]
+  skip_before_action :require_authentication, only: [
+    :search_and_generate, :generate, :exist, :index, :show
+  ]
   skip_after_action :verify_pundit_authorization,
-    only: [:generate, :exist, :index]
+    only: [ :generate, :exist, :index, :search_and_generate ]
 
   before_action :set_song, only: [
     :show, :edit, :update, :destroy,

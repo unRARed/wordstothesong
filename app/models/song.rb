@@ -51,9 +51,9 @@ class Song < ApplicationRecord
     safe_name = name.gsub(/[^a-zA-Z0-9] /, "")
     results = videos.
       where(
-        q: "#{safe_artist_name} #{safe_name} music -karaoke -live -cover | " \
+        q: "#{safe_artist_name} #{safe_name} music video -karaoke -live -cover | " \
           "#{safe_artist_name} #{safe_name} official -karaoke -live -cover |" \
-          "#{safe_artist_name} #{safe_name} lyrics -karaoke -live -cover",
+          "#{safe_artist_name} #{safe_name} -karaoke -live -cover",
         safe_search: "none"
       ).
       first(50).

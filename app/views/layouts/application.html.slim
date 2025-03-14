@@ -28,7 +28,7 @@ html
         div class="c-flash c-flash--#{type}"
           .mx-auto.px-2 = message
     header.c-db-layout-header
-      .mx-auto.px-2
+      .container.px-3
         = render partial: 'shared/navbar'
     main.c-db-layout-main
       = content_for?(:song) ? yield(:song) : yield

@@ -1,32 +1,42 @@
 - if has_searched?
-  section.area
-    .container.text-center
-      h2 = "Search results for: #{@search.name_or_artist_name_cont}"
-      .flex.justify-around
-        = paginate @songs
-  section.area
-    .container.text-center
-        table.table.table-xs
-          thead
-            tr
-              th
-                = sort_link(@search, :artists_name) do
-                  span Artist
-              th
-                = sort_link(@search, :name) do
-                  span Song
-          tbody
-            - @songs.group_by(&:artist_name).each do |name, songs|
+  - if @songs.any?
+    section.area
+      .container.text-center
+        h2 = "Search results for: #{@search.name_or_artist_name_cont}"
+        .flex.justify-around
+          = paginate @songs
+    section.area
+      .container.text-center
+          table.table.table-xs
+            thead
               tr
-                td colspan="2"
-                  h2 = name
-                - songs.each do |song|
-                  tr
-                    td
-                      = name
-                    td
-                      = link_to song_path(song)
-                        = song.full_name
+                th
+                  = sort_link(@search, :artists_name) do
+                    span Artist
+                th
+                  = sort_link(@search, :name) do
+                    span Song
+            tbody
+              - @songs.group_by(&:artist_name).each do |name, songs|
+                tr
+                  td colspan="2"
+                    h2 = name
+                  - songs.each do |song|
+                    tr
+                      td
+                        = name
+                      td
+                        = link_to song_path(song)
+                          = song.full_name
+  - else
+    section.area
+      .container.text-center
+        h2 Dang, we couldn't find
+          "#{@search.name_or_artist_name_cont}"!
+        p.mb-4 But you can suggest a song!
+        = link_to "Suggest a song",
+          generate_suggestions_path,
+          class: "btn btn-primary"
 - else
   section.area
     .container.text-center

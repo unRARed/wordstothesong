@@ -41,5 +41,7 @@ module WordsToTheSong
 
     Rails.logger =
       ActiveSupport::TaggedLogging.new(Logger.new(STDOUT))
+
+    config.global = config_for(:global)
   end
 end

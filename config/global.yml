@@ -1,0 +1,4 @@
+production:
+  remote_host: "https://unrared.myqnapcloud.com:3691"
+development:
+  remote_host: "http://localhost:3000"

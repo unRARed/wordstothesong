@@ -21,6 +21,7 @@ Rails.application.routes.draw do
 
   resources :artists, param: :slug, only: [] do
     collection do
+      # remote host
       post "generate"
     end
   end
@@ -33,9 +34,19 @@ Rails.application.routes.draw do
     end
     collection do
       get "exist"
+
+      # remote host
       post "generate"
+      post "search_and_generate"
     end
   end
+
+  resources :suggestions, only: %i[new create] do
+    collection do
+      get "generate"
+    end
+  end
+
   resources :friendships, except: %i[edit update] do
     member do
       post "accept"
