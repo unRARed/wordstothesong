@@ -30,9 +30,8 @@ class Song < ApplicationRecord
   delegate :name, to: :artist, prefix: true
 
   has_many :suggestions
-  has_many :lines
-  has_many :turns,
-    through: :suggestions
+  has_many :lines, dependent: :destroy
+  has_many :turns, through: :suggestions
 
   validates :slug, presence: true, uniqueness: true
 
@@ -40,21 +39,28 @@ class Song < ApplicationRecord
 
   accepts_nested_attributes_for :lines
 
+  scope :truncated, -> { limit(1000) }
+
   def self.ransackable_attributes(auth_object = nil) = [ "name" ]
 
   def self.ransackable_associations(auth_object = nil) = [ "artist", "lines" ]
 
   def self.find_youtube_url(name, artist_name)
     videos = Yt::Collections::Videos.new
-    safe_artist_name = Shellwords.escape(artist_name)
-    safe_name = Shellwords.escape(name)
-    if (
-      video = videos.where(
-        q: "#{safe_artist_name} #{safe_name} music -live -cover | " \
-          "#{safe_artist_name} #{safe_name} lyrics -live -cover",
+    safe_artist_name = artist_name.gsub(/[^a-zA-Z0-9] /, "")
+    safe_name = name.gsub(/[^a-zA-Z0-9] /, "")
+    results = videos.
+      where(
+        q: "#{safe_artist_name} #{safe_name} music -karaoke -live -cover | " \
+          "#{safe_artist_name} #{safe_name} official -karaoke -live -cover |" \
+          "#{safe_artist_name} #{safe_name} lyrics -karaoke -live -cover",
         safe_search: "none"
-      ).first
-    )
+      ).
+      first(50).
+      # limit to only results that are direct hits
+      select { _1.snippet.data["title"].downcase.include? safe_name.downcase }.
+      select { _1.snippet.data["title"].downcase.include? safe_artist_name.downcase }
+    if (video = results.first)
       return "https://youtu.be/#{video.id}"
     end
 
@@ -63,6 +69,7 @@ class Song < ApplicationRecord
   end
 
   def self.download_from_youtube(url)
+    logger.info "Downloading #{url}"
     # Remove any orphaned mp3s first
     system("rm #{YTDL_ROOT}/*.mp3")
     system("ytdl-mp3 -o #{YTDL_ROOT} '#{url}'")
@@ -130,7 +137,7 @@ class Song < ApplicationRecord
       { artist: { name: tag.artist } }.to_json
     )
     unless artist_id = JSON.parse(artist_response.body)["id"]
-      puts "Something went wrong creating #{song_identifier}"
+      logger.info "Something went wrong creating #{song_identifier}"
       return
     end
     path_prefix = "#{Rails.root}"
@@ -142,12 +149,11 @@ class Song < ApplicationRecord
     }.to_json)
 
     if song_response.code == "200"
-      raise StandardError,
-        "No video was found for #{safe_artist_name} #{safe_name}"
+      raise StandardError, "#{song_identifier} already exists"
     end
 
     unless options[:is_pretranscribed]
-      puts "Transcribing #{tag.artist} - #{tag.title}"
+      logger.info "Transcribing #{tag.artist} - #{tag.title}"
       Song.transcribe(path_to_mp3)
     end
 
@@ -173,16 +179,21 @@ class Song < ApplicationRecord
   #
   def self.transcribe_library(pattern = "/Volumes/Data/media/music/**/*.mp3")
     songs = Dir.glob(pattern)
-    songs.each do |path_to_mp3|
-      post_from_local(path_to_mp3)
+    songs.each_with_index do |path_to_mp3, i|
+      logger.info "\nProcessing #{path_to_mp3} (#{i + 1}/#{songs.count})"
+      post_from_local(
+        path_to_mp3,
+        is_pretranscribed: false
+      )
     rescue StandardError => e
-      note_generation(song_identifier)
+      note_generation(e.message)
       next
     end
   end
 
   # Keeps track locally of files that have been processes
   # to prevent duplication / same cpu cycles.
+  #
   def self.note_generation(song_identifier)
     File.open(Rails.root.join("generated.txt"), "a") do |file|
       file.write(song_identifier + "\n")
@@ -193,7 +204,7 @@ class Song < ApplicationRecord
     File.open(Rails.root.join("generated.txt"), "r") do |file|
       file.each_line do |line|
         if line.include?(song_identifier)
-          puts "#{song_identifier} already exists"
+          logger.info "#{tag.artist} - #{tag.title} already generated."
           return true
         end
       end

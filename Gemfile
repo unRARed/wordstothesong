@@ -93,4 +93,3 @@ group :development do
   gem "annotate"
   gem "id3tag"
 end
-gem "cssbundling-rails"

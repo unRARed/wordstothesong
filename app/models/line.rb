@@ -1,7 +1,7 @@
 class Line < ApplicationRecord
   attribute :for, :integer, default: 3
 
-  belongs_to :song, dependent: :destroy
+  belongs_to :song
   belongs_to :user
   belongs_to :suggestion, optional: true, dependent: :destroy
 

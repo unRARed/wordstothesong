@@ -16,7 +16,7 @@
 
 class Artist < ApplicationRecord
   belongs_to :user
-  has_many :songs, inverse_of: :artist
+  has_many :songs, inverse_of: :artist, dependent: :destroy
 
   validates :name, presence: true, uniqueness: true
 
