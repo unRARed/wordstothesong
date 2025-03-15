@@ -7,6 +7,9 @@ class ArtistsController < ApplicationController
   skip_after_action :verify_pundit_authorization,
     only: :generate
 
+  # POST /artists/generate (body)
+  #  @body { artist: { name: "Artist Name" } }
+  #
   def generate
     respond_to do |format|
       format.json do

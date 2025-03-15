@@ -16,7 +16,7 @@ class SuggestionsController < ApplicationController
 
     redirect_to songs_path, notice: "Suggestion received. " \
       "Try search again in a few minutes!"
-  rescue ActiveRecord::RecordInvalid
+  rescue ActiveRecord::RecordInvalid => e
     redirect_back(fallback_location: songs_path,
       alert: "Couldn't create suggestion. Please try again.")
   end

@@ -17,5 +17,10 @@ FactoryBot.define do
   factory :user do
     email_address { Faker::Internet.email }
     password { "password" }
+    is_admin { false }
+
+    factory :admin_user do
+      is_admin { true }
+    end
   end
 end

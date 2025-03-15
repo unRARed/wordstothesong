@@ -1,6 +1,6 @@
 - if has_searched?
   - if @songs.any?
-    section.area
+    section.area#search-results-found
       .container.text-center
         h2 = "Search results for: #{@search.name_or_artist_name_cont}"
         .flex.justify-around
@@ -29,7 +29,7 @@
                         = link_to song_path(song)
                           = song.full_name
   - else
-    section.area
+    section.area#search-no-results
       .container.text-center
         h2 Dang, we couldn't find
           "#{@search.name_or_artist_name_cont}"!

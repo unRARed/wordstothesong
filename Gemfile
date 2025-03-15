@@ -67,24 +67,14 @@ gem "cssbundling-rails"
 # dockerfile for fly.io
 gem "dockerfile-rails", ">= 1.7", :group => :development
 
-group :development, :test do
-  # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
-  gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
-
-  # Static analysis for security vulnerabilities [https://brakemanscanner.org/]
-  gem "brakeman", require: false
-
-  # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
-  gem "rubocop-rails-omakase", require: false
-
+group :test do
+  gem "webmock"
+  gem "selenium-webdriver", "~> 4.12"
   gem "rspec-rails"
-  gem "factory_bot_rails"
-  gem "faker",
-    :git => "https://github.com/faker-ruby/faker.git",
-    :branch => "main"
+  gem "brakeman", require: false
   gem "capybara"
-  gem "byebug"
   gem "simplecov", require: false
+  gem "launchy"
 end
 
 group :development do
@@ -92,4 +82,17 @@ group :development do
   gem "web-console"
   gem "annotate"
   gem "id3tag"
+end
+
+group :development, :test do
+  gem "debug", platforms: %i[ mri windows ],
+    require: "debug/prelude"
+  # Omakase Ruby styling
+  # [https://github.com/rails/rubocop-rails-omakase/]
+  gem "rubocop-rails-omakase", require: false
+  gem "factory_bot_rails"
+  gem "faker",
+    :git => "https://github.com/faker-ruby/faker.git",
+    :branch => "main"
+  gem "byebug"
 end

@@ -12,7 +12,94 @@ abort("The Rails environment is running in production mode!") if Rails.env.produ
 require 'rspec/rails'
 require "capybara/rspec"
 require 'simplecov'
+require "selenium-webdriver"
 SimpleCov.start
+
+WebMock.disable_net_connect!(allow_localhost: true)
+
+Capybara.server = :puma
+Capybara.server_host = '127.0.0.1'
+Capybara.server_port = 4444
+
+# Selenium settings per:
+#   https://gist.github.com/nruth/864dc9875b4feb183b7b10ddbd25c7f4
+chrome_switches = [
+  "--no-sandbox",
+  "--remote-debugging-port=9222",
+  "--disable-default-apps",
+  "--disable-extensions",
+  "--disable-infobars",
+  "--disable-notifications",
+  "--disable-password-generation",
+  "--disable-password-manager-reauthentication",
+  "--disable-password-separated-signin-flow",
+  "--disable-popup-blocking",
+  "--disable-save-password-bubble",
+  "--disable-translate",
+  "--disable-dev-shm-usage",
+  "--incognito",
+  "--mute-audio",
+  "--no-default-browser-check",
+  "--window-size=1920,1080",
+  "--disable-search-engine-choice-screen",
+]
+
+chrome_options = Selenium::WebDriver::Chrome::Options.new
+chrome_switches.each do |option|
+  chrome_options.add_argument(option)
+end
+
+chrome_options.add_preference(:download, { prompt_for_download: false })
+chrome_options.add_preference(:credentials_enable_service, false)
+chrome_options.add_preference(
+  :profile,
+  {
+    password_manager_enabled: false,
+    default_content_settings: { popups: 0 },
+    content_settings: {
+      pattern_pairs: { "*": { "multiple-automatic-downloads": 1 } },
+    },
+  },
+)
+
+# according to https://github.com/SeleniumHQ/selenium/blob/master/rb/lib/selenium/webdriver/remote/http/default.rb
+# Warning: Setting {#open_timeout} to non-nil values will cause a separate thread to spawn.
+# Debuggers that freeze the process will not be able to evaluate any operations if that happens.
+DRIVER = Selenium::WebDriver::Remote::Http::Default.
+  new(open_timeout: nil, read_timeout: 120)
+
+Capybara.register_driver(:chrome_headless) do |app|
+  chrome_options.add_argument("--headless")
+
+  Capybara::Selenium::Driver.new(
+    app,
+    browser: :chrome,
+    clear_local_storage: true,
+    clear_session_storage: true,
+    options: chrome_options,
+    http_client: DRIVER,
+  )
+end
+Capybara.register_driver(:chrome) do |app|
+  Capybara::Selenium::Driver.new(
+    app,
+    browser: :chrome,
+    clear_local_storage: true,
+    clear_session_storage: true,
+    options: chrome_options,
+    http_client: DRIVER,
+  )
+end
+
+browser = ENV["OBSERVE"].present? ? :chrome : :chrome_headless
+Capybara.javascript_driver = browser
+
+if (chrome_bin = ENV.fetch("GOOGLE_CHROME_SHIM", nil))
+  Selenium::WebDriver::Chrome.path = chrome_bin
+end
+
+# Capybara.app_host =
+#   "http://localhost:55555"
 
 # Requires supporting ruby files with custom matchers and macros, etc, in
 # spec/support/ and its subdirectories. Files matching `spec/**/*_spec.rb` are
@@ -44,6 +131,14 @@ RSpec.configure do |config|
   # examples within a transaction, remove the following line or assign false
   # instead of true.
   config.use_transactional_fixtures = true
+
+  config.before(:each, js: true) do
+    Capybara.current_driver = browser
+  end
+
+  config.after(:each, js: true) do
+    Capybara.use_default_driver
+  end
 
   # You can uncomment this line to turn off ActiveRecord support entirely.
   # config.use_active_record = false

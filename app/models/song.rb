@@ -1,3 +1,5 @@
+require "id3tag"
+
 # == Schema Information
 #
 # Table name: songs
@@ -45,7 +47,7 @@ class Song < ApplicationRecord
 
   def self.ransackable_associations(auth_object = nil) = [ "artist", "lines" ]
 
-  def self.find_youtube_url(name, artist_name)
+  def self.find_youtube_url(name, artist_name, index = 0)
     videos = Yt::Collections::Videos.new
     safe_artist_name = artist_name.gsub(/[^a-zA-Z0-9] /, "")
     safe_name = name.gsub(/[^a-zA-Z0-9] /, "")
@@ -61,7 +63,7 @@ class Song < ApplicationRecord
       # limit to only results that are direct hits
       select { _1.snippet.data["title"].downcase.include? safe_name.downcase }.
       select { _1.snippet.data["title"].downcase.include? safe_artist_name.downcase }
-    if (video = results.first)
+    if (video = results[index])
       return "https://youtu.be/#{video.id}"
     end
 
@@ -73,8 +75,17 @@ class Song < ApplicationRecord
     logger.info "Downloading #{url}"
     # Remove any orphaned mp3s first
     system("rm #{YTDL_ROOT}/*.mp3")
-    system("ytdl-mp3 -o #{YTDL_ROOT} '#{url}'")
+    command = "ytdl-mp3 -o #{YTDL_ROOT} '#{url}'"
+    Open3.popen3(command) do |stdin, stdout, stderr, wait_thr|
+      puts(stdout.read)
+      # # Read error messages from command's standard error
+      puts(stderr.read)
+      # exit_status = wait_thr.value
+
+      return false unless wait_thr.value&.success?
+    end
     system("mv #{YTDL_ROOT}/*.mp3 #{YTDL_ROOT}/download.mp3")
+    true
   end
 
   # Loads given path_to_mp3 with whisper.cpp, transcribes it
@@ -102,13 +113,28 @@ class Song < ApplicationRecord
   # @param :params - the Rails params object from the Controller
   #
   def self.generate_from_local(params)
-    video_url = Song.find_youtube_url(params[:name], params[:artist_name])
-    Song.download_from_youtube(video_url)
+    tries = 0
+    video_url = ""
+
+    loop do
+      video_url = Song.find_youtube_url(
+        params[:name], params[:artist_name], tries
+      )
+      break if Song.download_from_youtube(video_url)
+
+      tries += 1
+      raise StandardError, "Failed to download video" if tries > 2
+      logger.info "Try ##{tries+1} of #{video_url}"
+      sleep(1)
+    end
+
     Song.transcribe("#{YTDL_ROOT}/download.mp3", video_url.parameterize)
     Song.post_from_local(
       "#{YTDL_ROOT}/download.mp3",
       user_id: params[:user_id],
-      lines_identifier: video_url.parameterize
+      lines_identifier: video_url.parameterize,
+      name: params[:name],
+      artist_name: params[:artist_name]
     )
   end
 
@@ -126,10 +152,13 @@ class Song < ApplicationRecord
     options = {
       user_id: 1,
       lines_identifier: "words",
-      is_pretranscribed: true
+      is_pretranscribed: true,
+      name: nil,
+      artist_name: nil
     }.merge(options)
     mp3_file = File.open(path_to_mp3, "rb")
-    tag = ID3Tag.read(mp3_file)
+    tag = ::ID3Tag.read(mp3_file)
+    byebug
     song_identifier = "#{tag.artist} - #{tag.title}"
     return if is_already_generated(song_identifier)
 
