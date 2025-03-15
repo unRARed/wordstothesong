@@ -44,7 +44,7 @@ feature 'Friendship' do
     using_session("user") do
       login(user)
 
-      expect(page).to have_content("(new!) Friends")
+      expect(page).to have_content("(new!) My Friends")
 
       visit friendships_path
       expect(page).to(

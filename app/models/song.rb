@@ -49,11 +49,12 @@ class Song < ApplicationRecord
     videos = Yt::Collections::Videos.new
     safe_artist_name = artist_name.gsub(/[^a-zA-Z0-9] /, "")
     safe_name = name.gsub(/[^a-zA-Z0-9] /, "")
+    query = "#{safe_artist_name} #{safe_name}"
     results = videos.
       where(
-        q: "#{safe_artist_name} #{safe_name} music video -karaoke -live -cover | " \
-          "#{safe_artist_name} #{safe_name} official -karaoke -live -cover |" \
-          "#{safe_artist_name} #{safe_name} -karaoke -live -cover",
+        q: "#{query} music video -karaoke -live -cover | " \
+          "#{query} official -karaoke -live -cover |" \
+          "#{query} -karaoke -live -cover",
         safe_search: "none"
       ).
       first(50).
@@ -65,7 +66,7 @@ class Song < ApplicationRecord
     end
 
     raise StandardError,
-      "No video was found for #{safe_artist_name} #{safe_name}"
+      "No video was found for #{query}"
   end
 
   def self.download_from_youtube(url)
