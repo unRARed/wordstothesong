@@ -4,6 +4,8 @@ class TranscriptionService
   include ServiceObject
   YTDL_ROOT = "#{Rails.root}/scripts/ytdl-mp3"
   SAFE_STRING_REGEX = /[^a-zA-Z0-9] /
+  MAX_TRIES = 10
+  IGNORE_WORDS = %w[karaoke live cover]
 
   def initialize(options = {})
     @options = {
@@ -11,50 +13,26 @@ class TranscriptionService
       artist_name: nil,
       is_pretranscribed: false,
       lines_identifier: nil,
-      library_pattern: "/Volumes/Data/media/music/**/*.mp3",
+      path_to_mp3: "#{YTDL_ROOT}/download.mp3",
+      # library_pattern example -> "/Volumes/Data/media/music/**/*.mp3"
+      library_pattern: nil,
       user_id: User.where(is_admin: true).first.id
     }.merge(options)
 
     @results_cursor = 0
+    @youtube_url = nil
 
   end
 
   def call
     begin
       if @options[:is_pretranscribed]
-        logger.info "Using pre-transcribed file"
-
+        raise NotImplementedError, "TODO - skip_transcription"
+      elsif @options[:library_pattern]
+        raise NotImplementedError, "TODO - transcribe_library"
       else
         logger.info "Transcription is required"
-        video_url = ""
-
-        loop do
-          video_url = find_youtube_url(
-            @options[:name], @options[:artist_name]
-          )
-          logger.info(
-            "Try ##{@results_cursor+1} of #{video_url}"
-          )
-          @results_cursor += 1
-          break if download_from_youtube(video_url)
-
-          if @results_cursor > 5
-            raise StandardError, "Failed to download video"
-          end
-          sleep(1)
-        end
-
-        transcribe(
-          "#{YTDL_ROOT}/download.mp3",
-          video_url.parameterize
-        )
-        post_from_local(
-          "#{YTDL_ROOT}/download.mp3",
-          user_id: @options[:user_id],
-          lines_identifier: video_url.parameterize,
-          name: @options[:name],
-          artist_name: @options[:artist_name]
-        )
+        process
       end
 
       reply(payload: {})
@@ -64,23 +42,64 @@ class TranscriptionService
     end
   end
 
+  def process
+    @youtube_url = ""
+
+    loop do
+      @youtube_url = find_youtube_url(
+        @options[:name], @options[:artist_name]
+      )
+      logger.info(
+        "Try ##{@results_cursor+1} of #{@youtube_url}"
+      )
+      @results_cursor += 1
+      break if download_from_youtube(@youtube_url)
+
+      if @results_cursor >= MAX_TRIES
+        raise StandardError, "Exhausted all tries for #{@options[:name]} " \
+          "- #{@options[:artist_name]}"
+      end
+      sleep(1)
+    end
+
+    if (id3_tag = fetch_id3_tags(@options[:path_to_mp3]))
+      logger.info "ID3 tag found for #{@youtube_url}... transcribing."
+      transcribe(
+        @options[:path_to_mp3], @youtube_url.parameterize
+      )
+      post_from_local(
+        @options[:path_to_mp3],
+          user_id: @options[:user_id],
+          lines_identifier: @youtube_url.parameterize,
+          name: @options[:name],
+          artist_name: @options[:artist_name]
+      )
+    else
+      @results_cursor += 1
+      process
+    end
+  end
+
   def find_youtube_url(name, artist_name)
-    videos = Yt::Collections::Videos.new
-    safe_artist_name = artist_name.gsub(SAFE_STRING_REGEX, "")
-    safe_name = name.gsub(SAFE_STRING_REGEX, "")
-    query = "#{safe_artist_name} #{safe_name}"
-    results = videos.
-      where(
-        q: "#{query} music video -karaoke -live -cover | " \
-          "#{query} official -karaoke -live -cover |" \
-          "#{query} -karaoke -live -cover",
-        safe_search: "none"
-      ).
-      first(50).
-      # limit to only results that are direct hits
-      select { _1.snippet.data["title"].downcase.include? safe_name.downcase }.
-      select { _1.snippet.data["title"].downcase.include? safe_artist_name.downcase }
-    if (video = results[@results_cursor])
+    # only search if we don't have a result set already
+    unless @results
+      videos = Yt::Collections::Videos.new
+      safe_artist_name = artist_name.gsub(SAFE_STRING_REGEX, "")
+      safe_name = name.gsub(SAFE_STRING_REGEX, "")
+      query = "#{safe_artist_name} #{safe_name}"
+      @results = videos.
+        where(
+          q: "#{query} music video -karaoke -live -cover | " \
+            "#{query} official -karaoke -live -cover |" \
+            "#{query} -karaoke -live -cover",
+          safe_search: "none"
+        ).
+        first(50).
+        # limit to only results that are direct hits
+        select { _1.snippet.data["title"].downcase.include? safe_name.downcase }.
+        select { _1.snippet.data["title"].downcase.include? safe_artist_name.downcase }
+    end
+    if (video = @results[@results_cursor])
       return "https://youtu.be/#{video.id}"
     end
 
@@ -101,7 +120,7 @@ class TranscriptionService
 
       return false unless wait_thr.value&.success?
     end
-    system("mv #{YTDL_ROOT}/*.mp3 #{YTDL_ROOT}/download.mp3")
+    system("mv #{YTDL_ROOT}/*.mp3 #{@options[:path_to_mp3]}")
     true
   end
 
@@ -111,8 +130,8 @@ class TranscriptionService
   # @param path_to_mp3 - full path to mp3 file to transcribe.
   # @param id - for saving the tmp json / so we don't mix-match
   #
-  def transcribe(path_to_mp3, id = "words")
-    logger.info "Transcribing #{path_to_mp3} with whisper.cpp"
+  def transcribe(id = "words")
+    logger.info "Transcribing #{@options[:path_to_mp3]} with whisper.cpp"
     system(
       "cd #{Rails.root}/scripts/whisper.cpp && " \
         "./build/bin/whisper-cli " \
@@ -120,9 +139,26 @@ class TranscriptionService
         "-l english --suppress-nst " \
         "--no-prints " \
         "--output-json " \
-        "-f \"#{path_to_mp3}\" " \
+        "-f \"#{@options[:path_to_mp3]}\" " \
         "--output-file #{Rails.root}/tmp/#{id}"
     )
+  end
+
+  def fetch_id3_tags(path_to_mp3)
+    mp3_file = File.open(@options[:path_to_mp3], "rb")
+    @id3_tag = ::ID3Tag.read(mp3_file)
+
+    unless (
+      @id3_tag.title.downcase.include?(@options[:name].downcase) &&
+      @id3_tag.artist.downcase.include?(@options[:artist_name].downcase) &&
+      IGNORE_WORDS.none? { |word| @id3_tag.title.downcase.include?(word) }
+    )
+      logger.info "ID3 tag does not match the provided name and artist"
+      return nil
+    end
+    logger.info "#{@id3_tag.artist} matches #{@options[:artist_name]} and " \
+      "#{@id3_tag.title} matches #{@options[:name]}"
+    @id3_tag
   end
 
   # Given a path_to_mp3 and various :options, posts data to
@@ -136,21 +172,15 @@ class TranscriptionService
   #   -> is_pretranscribed - whether we still need to transcribe or not
   #
   def post_from_local(path_to_mp3, options = {})
-    logger.info "Posting from local #{path_to_mp3}"
+    logger.info "Posting from local #{@options[:path_to_mp3]}"
     options = {
       user_id: 1,
       lines_identifier: "words",
       is_pretranscribed: true,
-      name: nil,
-      artist_name: nil
+      name: @options[:name],
+      artist_name: @options[:artist_name],
     }.merge(options)
-    mp3_file = File.open(path_to_mp3, "rb")
-    tag = ::ID3Tag.read(mp3_file)
 
-    # TODO
-    # if tag.title.downcase.include? name.downcase
-
-    # byebug
     song_identifier = "#{tag.artist} - #{tag.title}"
     return if is_already_generated(song_identifier)
 
@@ -178,7 +208,7 @@ class TranscriptionService
 
     unless options[:is_pretranscribed]
       logger.info "Transcribing #{tag.artist} - #{tag.title}"
-      transcribe(path_to_mp3)
+      transcribe(@options[:path_to_mp3])
     end
 
     output = JSON.load(File.open(
