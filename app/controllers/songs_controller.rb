@@ -79,7 +79,13 @@ class SongsController < ApplicationController
   end
 
   def search_and_generate
-    Song.generate_from_local(params)
+    #Song.generate_from_local(params)
+    service_result = TranscriptionService.call(
+      name: params[:name],
+      artist_name: params[:artist_name],
+      user_id: params[:user_id]
+    )
+    render :ok, json: service_result.payload if service_result.is_success?
   end
 
   def add_user
@@ -135,5 +141,11 @@ private
   def set_song
     @song = Song.find_by(slug: params[:slug])
     authorize @song
+  end
+
+  def suggestion_params
+    params.require(:suggestion).permit(
+      :kind, :song_name, :artist_name
+    )
   end
 end

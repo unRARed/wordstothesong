@@ -17,6 +17,5 @@ class SearchAndGenerateJob < ApplicationJob
     }.to_json
     request["Content-Type"] = "application/json"
     http.request(request)
-    # Do something later
   end
 end
