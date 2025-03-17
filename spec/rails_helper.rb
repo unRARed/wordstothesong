@@ -15,10 +15,13 @@ require 'simplecov'
 require "selenium-webdriver"
 SimpleCov.start
 
-WebMock.disable_net_connect!(allow_localhost: true)
+WebMock.disable_net_connect!(
+  allow_localhost: true,
+  net_http_connect_on_start: true
+)
 
 Capybara.server = :puma
-Capybara.server_host = '127.0.0.1'
+Capybara.server_host = 'localhost'
 Capybara.server_port = 4444
 
 # Selenium settings per:
@@ -41,7 +44,7 @@ chrome_switches = [
   "--mute-audio",
   "--no-default-browser-check",
   "--window-size=1920,1080",
-  "--disable-search-engine-choice-screen",
+  "--disable-search-engine-choice-screen"
 ]
 
 chrome_options = Selenium::WebDriver::Chrome::Options.new
@@ -49,16 +52,20 @@ chrome_switches.each do |option|
   chrome_options.add_argument(option)
 end
 
-chrome_options.add_preference(:download, { prompt_for_download: false })
-chrome_options.add_preference(:credentials_enable_service, false)
+chrome_options.add_preference(:download,
+  { prompt_for_download: false })
+chrome_options.add_preference(
+  :credentials_enable_service, false)
 chrome_options.add_preference(
   :profile,
   {
     password_manager_enabled: false,
     default_content_settings: { popups: 0 },
     content_settings: {
-      pattern_pairs: { "*": { "multiple-automatic-downloads": 1 } },
-    },
+      pattern_pairs: { "*": {
+        "multiple-automatic-downloads": 1 }
+      }
+    }
   },
 )
 
@@ -66,7 +73,7 @@ chrome_options.add_preference(
 # Warning: Setting {#open_timeout} to non-nil values will cause a separate thread to spawn.
 # Debuggers that freeze the process will not be able to evaluate any operations if that happens.
 DRIVER = Selenium::WebDriver::Remote::Http::Default.
-  new(open_timeout: nil, read_timeout: 120)
+  new(open_timeout: nil, read_timeout: 999999)
 
 Capybara.register_driver(:chrome_headless) do |app|
   chrome_options.add_argument("--headless")

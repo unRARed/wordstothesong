@@ -1,0 +1,1712 @@
+{
+  "kind": "youtube#searchListResponse",
+  "etag": "J_-bEu1IVGAA6D4mcOIWzDhwwO4",
+  "nextPageToken": "CDIQAA",
+  "regionCode": "US",
+  "pageInfo": {
+    "totalResults": 795,
+    "resultsPerPage": 50
+  },
+  "items": [
+    {
+      "kind": "youtube#searchResult",
+      "etag": "xWPlSlXusnqlNDKeHoICt08Vlco",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "lVSqQMRk29g"
+      },
+      "snippet": {
+        "publishedAt": "2023-10-28T16:01:43Z",
+        "channelId": "UCqYVkOZNRvEein_NNSxA_ig",
+        "title": "Blink 182 - Happy Holidays, You Bastard (When We Were Young 2023 8k/30fps)",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/lVSqQMRk29g/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/lVSqQMRk29g/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/lVSqQMRk29g/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Darkstarinthesky (Chad Stoll)",
+        "liveBroadcastContent": "none",
+        "publishTime": "2023-10-28T16:01:43Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "EqaGsnHEJXj2zhooM956tkVqEro",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "TiGujUe9_bA"
+      },
+      "snippet": {
+        "publishedAt": "2024-12-24T22:06:36Z",
+        "channelId": "UCgcUG6OIlttMqV5WM2j9tRw",
+        "title": "Happy Holidays, You Bastard",
+        "description": "Merry Christmas everyone! Where are you celebrating tonight?",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/TiGujUe9_bA/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/TiGujUe9_bA/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/TiGujUe9_bA/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Matt Grellmann",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-12-24T22:06:36Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "SbG7SGWVh4-J_ugrLucaSOvjwFQ",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "lSTwYWFCl9U"
+      },
+      "snippet": {
+        "publishedAt": "2024-12-22T20:10:34Z",
+        "channelId": "UC1Bgy0gqEOCK3IZZbcS4qWw",
+        "title": "Happy Holidays, You Bastard-Blink(BeatSaber)",
+        "description": "Map wasn't made by me.",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/lSTwYWFCl9U/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/lSTwYWFCl9U/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/lSTwYWFCl9U/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Darkstarfighter2",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-12-22T20:10:34Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "PtoAedM6GW72bj66yhlgFpgINwM",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "PjmkQCBR848"
+      },
+      "snippet": {
+        "publishedAt": "2023-10-16T18:13:53Z",
+        "channelId": "UC8TT_gfVlZrYHejcrZ4dr0w",
+        "title": "Blink 182 - Happy Holidays, You Bastard [played again but faster] (The 02, London on 11/10/23)",
+        "description": "DISCLAIMER*** I do not own the rights to any of this music, it is owned by the artist/musician/band, so all credit goes to them.",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/PjmkQCBR848/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/PjmkQCBR848/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/PjmkQCBR848/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Nick Middleton",
+        "liveBroadcastContent": "none",
+        "publishTime": "2023-10-16T18:13:53Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "1Wg1LXlNN58p2zlb3PopyLNxLM0",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "pjWBOozSZRc"
+      },
+      "snippet": {
+        "publishedAt": "2022-10-22T17:55:35Z",
+        "channelId": "UCflfyaINxZA7XyZC5E1YkKw",
+        "title": "Blink-182 - Happy Holidays, You Bastard @ First Direct Arena, Leeds, 05-07-17",
+        "description": "Blink-182 - Happy Holidays, You Bastard @ First Direct Arena, Leeds, 05-07-17.",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/pjWBOozSZRc/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/pjWBOozSZRc/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/pjWBOozSZRc/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Mark Lawler",
+        "liveBroadcastContent": "none",
+        "publishTime": "2022-10-22T17:55:35Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "4MySLOxmbKSnFOxAiTswQJZyE3s",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "fIXZfxGrIBs"
+      },
+      "snippet": {
+        "publishedAt": "2024-02-24T14:39:26Z",
+        "channelId": "UCWJwdv_GPyICvEOjJofS_8Q",
+        "title": "blink-182 - Happy Holidays, You Bastard (2024-02-24, Qudos Bank Arena, Sydney, Australia) [4K HDR]",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/fIXZfxGrIBs/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/fIXZfxGrIBs/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/fIXZfxGrIBs/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "stackdotnews",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-02-24T14:39:26Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "lODOp-YNdZdK6tNieKDZOwH9yds",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "y4GYLcPLxHg"
+      },
+      "snippet": {
+        "publishedAt": "2023-10-16T18:11:13Z",
+        "channelId": "UC8TT_gfVlZrYHejcrZ4dr0w",
+        "title": "Blink 182 - Happy Holidays, You Bastard (The 02, London on 11/10/23)",
+        "description": "DISCLAIMER*** I do not own the rights to any of this music, it is owned by the artist/musician/band, so all credit goes to them.",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/y4GYLcPLxHg/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/y4GYLcPLxHg/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/y4GYLcPLxHg/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Nick Middleton",
+        "liveBroadcastContent": "none",
+        "publishTime": "2023-10-16T18:11:13Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "_VDsCorvpnroECvJRB9AopYtb1I",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "04s5ZMi0sWQ"
+      },
+      "snippet": {
+        "publishedAt": "2024-04-05T03:27:09Z",
+        "channelId": "UC5TZ5Z5P_7YXwxxRQsSZfSQ",
+        "title": "Blink 182 - Happy Holidays, You Bastard | Pal Norte 2024",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/04s5ZMi0sWQ/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/04s5ZMi0sWQ/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/04s5ZMi0sWQ/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Alexis Martínez",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-04-05T03:27:09Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "iB318MYJhP862d26a3s9qS08iW4",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "EYyd5W3KPZA"
+      },
+      "snippet": {
+        "publishedAt": "2022-12-24T13:34:58Z",
+        "channelId": "UCGBkBuWyUmRfNlJ838Of_PA",
+        "title": "Blink 182 - Happy Holidays, You Bastard (Bass) - Rocksmith 2014 (CDLC)",
+        "description": "Happy Holidays, You Bastard by Blink 182 on Rocksmith 2014 FAIR USE NOTICE \"Copyright Disclaimer Under Section 107 of the ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/EYyd5W3KPZA/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/EYyd5W3KPZA/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/EYyd5W3KPZA/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Brad Jackson",
+        "liveBroadcastContent": "none",
+        "publishTime": "2022-12-24T13:34:58Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "RAISqIn0g0r8P411HBTSVQ7RBR4",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "rdiOd9eCcSk"
+      },
+      "snippet": {
+        "publishedAt": "2023-08-12T17:34:00Z",
+        "channelId": "UCc7gRgXfex5TFukxXbAq6Sw",
+        "title": "blink‐182 - Happy Holidays, You Bastard. Nashville 7.16.23",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/rdiOd9eCcSk/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/rdiOd9eCcSk/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/rdiOd9eCcSk/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Timothy Smith",
+        "liveBroadcastContent": "none",
+        "publishTime": "2023-08-12T17:34:00Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "DS7XlHkl_jiha0T0eQftSKCpMGc",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "tGpHfdUmU-E"
+      },
+      "snippet": {
+        "publishedAt": "2024-07-12T21:12:40Z",
+        "channelId": "UCTW4kj1j7hey79fF84XSWpA",
+        "title": "Blink-182 Happy Holidays, You Bastard London O2 11/10/23",
+        "description": "Blink 182 london o2 11/10/23 happy holidays.",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/tGpHfdUmU-E/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/tGpHfdUmU-E/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/tGpHfdUmU-E/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "leon kays",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-07-12T21:12:40Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "gmv8taMAjha70H0UIEGzLx9eo7o",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "QGJbzRfEWz8"
+      },
+      "snippet": {
+        "publishedAt": "2010-06-15T20:55:25Z",
+        "channelId": "UCLOQV-Etum2X6CdPfsgkZkQ",
+        "title": "Blink 182- Happy holidays you bastard",
+        "description": "The song \"Happy holidays you bastard\" off of blink 182's album \"Take off your pants and jacket\". Enjoy and please subscribe!!!",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/QGJbzRfEWz8/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/QGJbzRfEWz8/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/QGJbzRfEWz8/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Blink182FORU",
+        "liveBroadcastContent": "none",
+        "publishTime": "2010-06-15T20:55:25Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "De4b-HcatL8fVBUFhvUHnRZoAj0",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "HGierMOvjfE"
+      },
+      "snippet": {
+        "publishedAt": "2024-04-03T16:38:18Z",
+        "channelId": "UCzyejL478_CJ3XFKzXCiQFw",
+        "title": "BLINK-182 - &quot;Happy Holidays, You Bastard&quot; (Palacio de los Deportes, CDMX)",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/HGierMOvjfE/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/HGierMOvjfE/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/HGierMOvjfE/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Revista Extensión",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-04-03T16:38:18Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "8Hn9lLIJ3xkk_hGIOJD2Rg4EPgI",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "nLXyTfGyCuA"
+      },
+      "snippet": {
+        "publishedAt": "2023-11-09T16:15:01Z",
+        "channelId": "UC35stBKFqjeAAgukvMLKdCA",
+        "title": "blink-182 - Happy Holidays, You Bastard (Drum Chart)",
+        "description": "This is my favorite blink-182 album. This chart is based off another chart, just to give the credit, but shares almost no resemblance.",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/nLXyTfGyCuA/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/nLXyTfGyCuA/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/nLXyTfGyCuA/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Hoph2o",
+        "liveBroadcastContent": "none",
+        "publishTime": "2023-11-09T16:15:01Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "1lhSul4MJe8fYbvcFkJNiPR5oKQ",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "QBuQuqrgyhM"
+      },
+      "snippet": {
+        "publishedAt": "2024-12-25T21:08:34Z",
+        "channelId": "UCycpdiaM6_Meq6kw-KbVzUw",
+        "title": "Welcome home, Beautiful Red OCDP Snare 😍 Happy Holidays, you Bastard - Blink-182 // (Joey Castro)",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/QBuQuqrgyhM/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/QBuQuqrgyhM/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/QBuQuqrgyhM/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Joey Castro",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-12-25T21:08:34Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "O_D844FuxX96A-ESLhhNkpres68",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "NtlfxLWmg9M"
+      },
+      "snippet": {
+        "publishedAt": "2024-12-26T19:38:29Z",
+        "channelId": "UCycpdiaM6_Meq6kw-KbVzUw",
+        "title": "What did you get for Christmas?! 🎄🎁 Happy Holidays, You Bastard - Blink-182 (Joey Castro ISOLATED)",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/NtlfxLWmg9M/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/NtlfxLWmg9M/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/NtlfxLWmg9M/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Joey Castro",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-12-26T19:38:29Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "J4QT7EhKogS0XHg52-2-w2abl4c",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "l08txj8mUDM"
+      },
+      "snippet": {
+        "publishedAt": "2023-11-17T20:46:57Z",
+        "channelId": "UCAio_NbrFyprb8HYpce-TmQ",
+        "title": "blink-182 - Happy Holidays, You Bastard @Paris, Bercy Arena; 09.10.23",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/l08txj8mUDM/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/l08txj8mUDM/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/l08txj8mUDM/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Ophélie Moulard",
+        "liveBroadcastContent": "none",
+        "publishTime": "2023-11-17T20:46:57Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "FHjFRDqHfe6NgUyAb8usthDz-Dw",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "Fh-h5lCho1w"
+      },
+      "snippet": {
+        "publishedAt": "2024-04-25T16:42:09Z",
+        "channelId": "UCWVY8ijhxmUFrnI7AGtHBnQ",
+        "title": "Happy Holidays, You Bastard | Blink 182 - Palacio de los Deportes CDMX",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/Fh-h5lCho1w/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/Fh-h5lCho1w/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/Fh-h5lCho1w/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Alexis Vega Sandoval",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-04-25T16:42:09Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "nQU1N4TvfmeHmgkXN4t4HAiewm8",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "XcnwXyFf1ho"
+      },
+      "snippet": {
+        "publishedAt": "2024-06-17T09:49:55Z",
+        "channelId": "UCR9l1hz83Cz0AKi-UkWMOrw",
+        "title": "Blink 182 - Happy Holidays You Bastard",
+        "description": "Removal Upon Request stiffywalshmusic@gmail.com.",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/XcnwXyFf1ho/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/XcnwXyFf1ho/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/XcnwXyFf1ho/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "albums and eps",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-06-17T09:49:55Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "qlfGAQHB9oQLdOTjfYug8XbK-DE",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "5OGnxeN1Ic8"
+      },
+      "snippet": {
+        "publishedAt": "2009-11-01T18:21:59Z",
+        "channelId": "UC3t_JMm-G1atszWKQsa79nQ",
+        "title": "irsyad - happy holidays you bastard",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/5OGnxeN1Ic8/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/5OGnxeN1Ic8/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/5OGnxeN1Ic8/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "ayez",
+        "liveBroadcastContent": "none",
+        "publishTime": "2009-11-01T18:21:59Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "__cYGk0OWNdRteDMiNelNkTEHBc",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "JwfJoX9LpO8"
+      },
+      "snippet": {
+        "publishedAt": "2022-12-24T12:24:26Z",
+        "channelId": "UCcc5ovGmnf67n0L2j40lOeg",
+        "title": "It’s Christmas Eve &amp; I’ve only wrapped 2 f**king presents 🎄🎁 #blink182 #christmas",
+        "description": "Please subscribe to my channel, like the video & leave a comment‼️ Go check out my latest pop punk banger! It's about being ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/JwfJoX9LpO8/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/JwfJoX9LpO8/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/JwfJoX9LpO8/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "David Astoria",
+        "liveBroadcastContent": "none",
+        "publishTime": "2022-12-24T12:24:26Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "gve3n2DqWLjRn6rQkwHpOsKBf_g",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "jYTjKnWh6aw"
+      },
+      "snippet": {
+        "publishedAt": "2016-10-28T21:17:20Z",
+        "channelId": "UCroKmZAW3fUWTxZHgkYNayg",
+        "title": "Happy Holidays You Bastard Blink 182",
+        "description": "Happy Holidays You Bastard Blink 182 September 24th, 2016 California Summer Tour Ak Chin Pavilion Phoenix, AZ.",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/jYTjKnWh6aw/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/jYTjKnWh6aw/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/jYTjKnWh6aw/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Megan Reid",
+        "liveBroadcastContent": "none",
+        "publishTime": "2016-10-28T21:17:20Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "Vv4qfot8JGvyKKo3f7aM4mbnX7k",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "Lciqn9fEWU4"
+      },
+      "snippet": {
+        "publishedAt": "2024-03-13T21:06:44Z",
+        "channelId": "UCJ1eL0ely1xXShH_YegkSBg",
+        "title": "Blink-182 - Happy Holidays, You Bastard",
+        "description": "San Marcos.",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/Lciqn9fEWU4/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/Lciqn9fEWU4/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/Lciqn9fEWU4/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "TortUrachin",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-03-13T21:06:44Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "bnVFU6JIvTtKS3RoiBNG1qZvpFg",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "zjQGgWUxe9E"
+      },
+      "snippet": {
+        "publishedAt": "2016-10-28T16:04:05Z",
+        "channelId": "UCNSe5yukV5aAhPfKi_1qo1w",
+        "title": "blink-182 - &quot;Happy Holidays,You Bastard&quot; &amp; &quot;Kings Of The Weekend&quot;",
+        "description": "blink-182 playing \"Happy Holidays,You Bastard\" & \"Kings Of The Weekend\" @ the Don Haskins in El Paso, TX.",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/zjQGgWUxe9E/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/zjQGgWUxe9E/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/zjQGgWUxe9E/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Cosmic Southwest",
+        "liveBroadcastContent": "none",
+        "publishTime": "2016-10-28T16:04:05Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "jpNqReJT71EDx0deHELhZwjVQFc",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "giV0Nqto2J8"
+      },
+      "snippet": {
+        "publishedAt": "2019-09-28T03:02:18Z",
+        "channelId": "UCpNDz5XIVgjl2etMcJZYsXg",
+        "title": "Blink 182 - Happy Holidays you Bastard (@Ak-Chin Pavilion, Phoenix AZ 05-09-19)",
+        "description": "Enema of the state 20th anniversary.",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/giV0Nqto2J8/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/giV0Nqto2J8/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/giV0Nqto2J8/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Juan Pablo Jiménez",
+        "liveBroadcastContent": "none",
+        "publishTime": "2019-09-28T03:02:18Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "gv7QE1ToHVtRTfTOVo82i-s4FHA",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "mz-h1WtTLEY"
+      },
+      "snippet": {
+        "publishedAt": "2024-03-26T21:01:56Z",
+        "channelId": "UCtp3C13Dxi31ge2YDD4gPqg",
+        "title": "Blink 182 - Happy holidays, you  bastard/ fuck face - festival estéreo picnic - Bogotá Colombia",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/mz-h1WtTLEY/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/mz-h1WtTLEY/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/mz-h1WtTLEY/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Andrés Acevedo Z",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-03-26T21:01:56Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "twjw8O9ZcuN6XXqEiiNWoq1BFS8",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "5WuIl39svm0"
+      },
+      "snippet": {
+        "publishedAt": "2024-12-24T20:20:22Z",
+        "channelId": "UCPY1JiQ6iQiFq7wFlV8x4BA",
+        "title": "Merry Xmas ! Happy holidays you bastard - Blink 182 #music #punkrock #drums #christmas #blink182",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/5WuIl39svm0/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/5WuIl39svm0/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/5WuIl39svm0/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Vincent Finlay",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-12-24T20:20:22Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "xD_1JZ2g8xJmkDxHB2lhbW4vW48",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "Dyil3nyKD1M"
+      },
+      "snippet": {
+        "publishedAt": "2023-07-17T15:31:19Z",
+        "channelId": "UCdBqqwtvP2v4L7JQrt_x4oQ",
+        "title": "blink 182 Happy Holidays, You B@st@rd (blink 182)",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/Dyil3nyKD1M/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/Dyil3nyKD1M/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/Dyil3nyKD1M/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Andrew Clement",
+        "liveBroadcastContent": "none",
+        "publishTime": "2023-07-17T15:31:19Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "k-4WwrPYkWRP30QFm4x6jgRbeyI",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "rkbnWfNtQLM"
+      },
+      "snippet": {
+        "publishedAt": "2012-06-20T11:08:10Z",
+        "channelId": "UClgZT0QuZ7h8HmpX0vqKRvQ",
+        "title": "#2.AUDIOSURF- Blink182 - Happy Holidays, You Bastard",
+        "description": "Ciao ragazzi, questo è il mio secondo video sulla serie di Audiosurf. Se il video ti è piaciuto clicca un bel Mi Piace e aggiungi ai ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/rkbnWfNtQLM/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/rkbnWfNtQLM/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/rkbnWfNtQLM/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "flombi",
+        "liveBroadcastContent": "none",
+        "publishTime": "2012-06-20T11:08:10Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "blHMwe_EJjL9WrpKlCaaGCR2fmc",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "AB5NIn6E4gU"
+      },
+      "snippet": {
+        "publishedAt": "2024-12-24T19:55:13Z",
+        "channelId": "UC7WvE6KkJNDkS6_wUx3x4oQ",
+        "title": "Mark Hoppus and Ben Folds team up for blink-182’s “Happy Holidays, You Bastard” #blink182 #benfolds",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/AB5NIn6E4gU/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/AB5NIn6E4gU/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/AB5NIn6E4gU/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Common Revolt",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-12-24T19:55:13Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "QvpSDv6xEhtw6DaFQDwc_Al-QEY",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "RSS3EhhxpAo"
+      },
+      "snippet": {
+        "publishedAt": "2014-12-26T06:58:44Z",
+        "channelId": "UC5KaFkZ7GusFu8QYcOwwiXg",
+        "title": "Happy holidays you bastard",
+        "description": "Merry Christmas Twitter - https://twitter.com/DyntzM8 Song: Blink 182 - Happy holidays you bastard.",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/RSS3EhhxpAo/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/RSS3EhhxpAo/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/RSS3EhhxpAo/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Dyntz",
+        "liveBroadcastContent": "none",
+        "publishTime": "2014-12-26T06:58:44Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "hEWluRO4XxmtElObSoiwaj35iIw",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "1Xi9v-MiXS0"
+      },
+      "snippet": {
+        "publishedAt": "2024-12-16T18:00:02Z",
+        "channelId": "UCqVTGI4TtJ1GroX88jOAvcg",
+        "title": "blink-182 - I Won&#39;t Be Home For Christmas/Happy Holidays You Bastard/Emo Christmas Song Reaction",
+        "description": "Happy Holidays Friends! We started a new series called the Emo Reaction Challenge where Pat, Gibby, & Brett both give each ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/1Xi9v-MiXS0/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/1Xi9v-MiXS0/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/1Xi9v-MiXS0/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Unsigned Pop Punk",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-12-16T18:00:02Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "ibQQ4iKv7TZCRmyLvCiummoNod8",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "qahGV5O8QFM"
+      },
+      "snippet": {
+        "publishedAt": "2024-01-21T16:05:27Z",
+        "channelId": "UCiZAIt3TTM-GxatYjp9yOmg",
+        "title": "Blink 182 || 5.27.23 || Happy Holidays, you bastard",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/qahGV5O8QFM/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/qahGV5O8QFM/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/qahGV5O8QFM/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "usedmisfit",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-01-21T16:05:27Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "kB27L_4tnEIGbRa5wsQuXDCZemU",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "RA0fBCYq9RY"
+      },
+      "snippet": {
+        "publishedAt": "2024-02-23T03:59:09Z",
+        "channelId": "UClwaj6QZsDTuf0x_LwMefFQ",
+        "title": "Blink 182 Brisbane 19/2/2024 - Happy holidays, you bastard",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/RA0fBCYq9RY/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/RA0fBCYq9RY/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/RA0fBCYq9RY/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Chaddy22",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-02-23T03:59:09Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "ZXaFL7-x3JjgqYYAs_pAbTb97cI",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "SNRrRdTraiA"
+      },
+      "snippet": {
+        "publishedAt": "2019-02-19T17:30:45Z",
+        "channelId": "UCfBtDCM2zoeg9--TiB3o--Q",
+        "title": "February 18, 2019",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/SNRrRdTraiA/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/SNRrRdTraiA/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/SNRrRdTraiA/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Kylie Trahan",
+        "liveBroadcastContent": "none",
+        "publishTime": "2019-02-19T17:30:45Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "U9G-Tb41v_cg-dnywcqRT7b6mqM",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "p2D4Cg6iZPs"
+      },
+      "snippet": {
+        "publishedAt": "2010-11-14T20:32:43Z",
+        "channelId": "UC9uqiBwx_kaKRQxNGkpp4rQ",
+        "title": "blink 182 - happy holidays you bastard",
+        "description": "blink 182!!!!!!!",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/p2D4Cg6iZPs/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/p2D4Cg6iZPs/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/p2D4Cg6iZPs/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Tim g",
+        "liveBroadcastContent": "none",
+        "publishTime": "2010-11-14T20:32:43Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "yKUIs0yGVOvnA5fjDGG9DbbsWJs",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "XGzghUYUYNU"
+      },
+      "snippet": {
+        "publishedAt": "2023-11-05T15:35:39Z",
+        "channelId": "UCv3tq4lDcWEYcmrreazQe4Q",
+        "title": "Blink 182 - Happy Holidays, You Bastard  5-4-2023 St Paul",
+        "description": "At the Xcel Energy Center. St Paul, Minnesota.",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/XGzghUYUYNU/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/XGzghUYUYNU/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/XGzghUYUYNU/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Shane LaRene",
+        "liveBroadcastContent": "none",
+        "publishTime": "2023-11-05T15:35:39Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "qW0QH7VICVtQP_LJjrV5NkiyY4o",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "BpFYbUZuUno"
+      },
+      "snippet": {
+        "publishedAt": "2023-07-30T20:36:25Z",
+        "channelId": "UC9UZ0Eo-ev1kvlpq22j9NFA",
+        "title": "Happy Holidays, You Bastard",
+        "description": "Monday, July 3, 2023 Blink-182 Ball Arena Denver, CO 1. Anthem Part Two 2. The Rock Show 3. Family Reunion 4.",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/BpFYbUZuUno/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/BpFYbUZuUno/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/BpFYbUZuUno/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "samwise244",
+        "liveBroadcastContent": "none",
+        "publishTime": "2023-07-30T20:36:25Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "AlLscPQwk_iCCi-IXTxdhjXNxSs",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "l88W4kyHfqM"
+      },
+      "snippet": {
+        "publishedAt": "2017-07-11T16:10:35Z",
+        "channelId": "UCAYDFkvugVh2aO6JKFfs6tQ",
+        "title": "BLINK-182 - HAPPY HOLIDAYS, YOUR BASTARD!",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/l88W4kyHfqM/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/l88W4kyHfqM/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/l88W4kyHfqM/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "João Paulo Silva",
+        "liveBroadcastContent": "none",
+        "publishTime": "2017-07-11T16:10:35Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "thx_CTxwGrW_vJN4yX-OBE5nrHE",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "g7S7atmik9I"
+      },
+      "snippet": {
+        "publishedAt": "2023-10-08T23:48:08Z",
+        "channelId": "UCqp8YH8mhrachOEiQ1Trn4g",
+        "title": "HOW ARE THE HOLIDAYS #Funny #Short #Video #Hilarious #Blink182 #Boston",
+        "description": "viralvideo #hilarious #blink182 #funny #boston #humor #broken.",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/g7S7atmik9I/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/g7S7atmik9I/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/g7S7atmik9I/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Boston Shovinstuff",
+        "liveBroadcastContent": "none",
+        "publishTime": "2023-10-08T23:48:08Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "Uj-8j_wsqYon95qJrlYBvhJwcrs",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "TqHJyrSYDU0"
+      },
+      "snippet": {
+        "publishedAt": "2024-12-24T10:33:49Z",
+        "channelId": "UCEqd1m56drOQRYkgZK-puzg",
+        "title": "Blink-182 - Happy Holidays, You Bastard",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/TqHJyrSYDU0/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/TqHJyrSYDU0/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/TqHJyrSYDU0/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "nicolle.mp3",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-12-24T10:33:49Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "qQ7p8A8ljZ0IHvywjyf3K8Piso4",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "tSVrVdHqzjg"
+      },
+      "snippet": {
+        "publishedAt": "2023-12-25T05:05:45Z",
+        "channelId": "UCWnx7n6dY1ywCU6IPzGfxmQ",
+        "title": "Happy holiday you bastard #drumcover #drums #drumsdrumsdrums #blink182",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/tSVrVdHqzjg/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/tSVrVdHqzjg/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/tSVrVdHqzjg/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Moonman Drums",
+        "liveBroadcastContent": "none",
+        "publishTime": "2023-12-25T05:05:45Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "JdJqJhWWSlw3hsBEgxVddKowvHI",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "qW5r79lsnkk"
+      },
+      "snippet": {
+        "publishedAt": "2024-03-23T05:01:27Z",
+        "channelId": "UCH13USIa2zr4s0VnM5MZjhA",
+        "title": "Blink 182 - Happy Holidays, You Bastard (Lollapalooza Brasil 22.03.24)",
+        "description": "Blink 182 tocando a música Happy Holidays, You Bastard pela World Tour no Lollapalooza Brasil realizado no Autódromo de ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/qW5r79lsnkk/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/qW5r79lsnkk/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/qW5r79lsnkk/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "M A R C O L A",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-03-23T05:01:27Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "rRAinKN7LvzBp01HXAEmimrQYYE",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "r958R8OulP0"
+      },
+      "snippet": {
+        "publishedAt": "2024-09-03T23:14:56Z",
+        "channelId": "UCOAFAHtBWh08POy6JF_GY-Q",
+        "title": "club penguin dançando &quot;Blink-182 - Happy Holidays, You Bastard&quot;",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/r958R8OulP0/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/r958R8OulP0/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/r958R8OulP0/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Pomodoro154",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-09-03T23:14:56Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "ZzJi8oyXM3N6FQpFn4C9wlGynDM",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "O6k9a6dJT_c"
+      },
+      "snippet": {
+        "publishedAt": "2024-02-21T05:06:59Z",
+        "channelId": "UClL3nEOv8D5luSyk-jHK73w",
+        "title": "Blink 182 - Happy Holidays, You Bastard",
+        "description": "Brisbane EC - 20 Feb 2024.",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/O6k9a6dJT_c/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/O6k9a6dJT_c/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/O6k9a6dJT_c/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Paul Bond",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-02-21T05:06:59Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "9aGMQGH10E74molxnfhxkp7YClg",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "IZh34Z4wvY4"
+      },
+      "snippet": {
+        "publishedAt": "2023-12-23T23:54:27Z",
+        "channelId": "UC8pSYD6p20iQVIPF6lpxBUA",
+        "title": "Happy Holidays, You Bastard (SHITPOST)",
+        "description": "ANOTHER festive animation, just because I can ✨ silly ass music: https://youtu.be/-KYOAw47O-I?si=T-Jcz-Uo3aRo5SH1 made in ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/IZh34Z4wvY4/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/IZh34Z4wvY4/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/IZh34Z4wvY4/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "MelonSeed",
+        "liveBroadcastContent": "none",
+        "publishTime": "2023-12-23T23:54:27Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "71RcCoZxLGwTCQ_7BVI2m7Fr1bY",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "K3Uxc0Qx--c"
+      },
+      "snippet": {
+        "publishedAt": "2024-12-22T11:17:48Z",
+        "channelId": "UC7me3SzNaEOcJzKrdjsvbQA",
+        "title": "Punk Rock Christmas #punk #punkrock #christmas #christmasmusic #happyholidays",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/K3Uxc0Qx--c/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/K3Uxc0Qx--c/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/K3Uxc0Qx--c/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Lucas Barth ",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-12-22T11:17:48Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "HKDVbiXgB5ORS4IcWszIoQWq-l0",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "VKMucc0ynqU"
+      },
+      "snippet": {
+        "publishedAt": "2021-05-28T06:11:02Z",
+        "channelId": "UCOd6TNFsaxQLTYT6__rra1Q",
+        "title": "Happy Holidays you bastard - Blink 182 - Album Take Off your pants and jackets",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/VKMucc0ynqU/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/VKMucc0ynqU/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/VKMucc0ynqU/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "MusikMusikMusik",
+        "liveBroadcastContent": "none",
+        "publishTime": "2021-05-28T06:11:02Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "6Fwno1GJG_RTXVJ5jQBVlbJSh2k",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "oiwBblUatrA"
+      },
+      "snippet": {
+        "publishedAt": "2024-04-06T01:43:23Z",
+        "channelId": "UCnRW5aeM6778wV-Nsr7Z3LQ",
+        "title": "Happy Holidays, You Bastard - Blink 182",
+        "description": "The World Tour 2023/2024.",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/oiwBblUatrA/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/oiwBblUatrA/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/oiwBblUatrA/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Luis Enrique Rosas Flores",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-04-06T01:43:23Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "PfkGn66Xk2MXcaatsQAU_GmcoZ0",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "KVixHM1hNxo"
+      },
+      "snippet": {
+        "publishedAt": "2024-05-14T22:46:30Z",
+        "channelId": "UCv-A8b6hiZwCEveWbiJYBiA",
+        "title": "Happy Holidays - Blink 182",
+        "description": "beatsaber #blink182 #vr #oculus #music.",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/KVixHM1hNxo/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/KVixHM1hNxo/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/KVixHM1hNxo/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "DerpSaber",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-05-14T22:46:30Z"
+      }
+    }
+  ]
+}
