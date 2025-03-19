@@ -1,5 +1,4 @@
 {
-  "packageManager": "yarn@1.22.22",
   "dependencies": {
     "@tailwindcss/cli": "^4.0.13",
     "rails_admin": "3.3.0",

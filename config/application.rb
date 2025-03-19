@@ -53,5 +53,11 @@ module WordsToTheSong
         routing_specs:    false,
         controller_specs: false
     end
+
+    # TODO: move this into custom environment for local processing
+    config.hosts = [
+      "unrared.myqnapcloud.com:3691"
+    ]
+    config.web_console.permissions = "192.168.0.0"
   end
 end

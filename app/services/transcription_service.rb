@@ -17,7 +17,7 @@ class TranscriptionService
       path_to_mp3: "#{YTDL_ROOT}/download.mp3",
       # library_pattern example -> "/Volumes/Data/media/music/**/*.mp3"
       library_pattern: nil,
-      user_id: User.where(is_admin: true).first.id
+      user_id: User.where(is_admin: true)&.first&.id || 1
     }.merge(options)
 
     @results_cursor = 0
@@ -164,7 +164,7 @@ class TranscriptionService
   def post_from_local(path_to_mp3, options = {})
     logger.info "Posting from local #{path_to_mp3}"
     options = {
-      user_id: 1,
+      user_id: @options[:user_id],
       lines_identifier: "words",
       is_pretranscribed: true,
       name: @options[:name],
@@ -212,10 +212,7 @@ class TranscriptionService
           artist_id: artist_id,
           name: @pretty_name,
           lines_attributes: output["transcription"].
-            map { {
-              content: _1["text"].strip,
-              user_id: User.where(is_admin: true).first.id
-            }
+            map { { content: _1["text"].strip, user_id: @options[:user_id] }
           }
         }
       }.to_json)
