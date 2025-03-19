@@ -87,7 +87,7 @@ test:
 # Share the prod database with operation env
 operation:
   <<: *default
-  url: <%= Rails.application.credentials.dig(:database_url) %>
+  database: wordstothesong_operation
 
 # Store production database in the storage/ directory, which by default
 # is mounted as a persistent Docker volume in config/deploy.yml.
