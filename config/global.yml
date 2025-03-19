@@ -1,6 +1,9 @@
 production:
   remote_host: "https://unrared.myqnapcloud.com:3691"
-test:
-  remote_host: "http://localhost:4444"
+operation:
+  remote_host: "https://wordstothesong.com"
 development:
   remote_host: "https://wordstothesong.com"
+
+test:
+  remote_host: "http://localhost:4444"
