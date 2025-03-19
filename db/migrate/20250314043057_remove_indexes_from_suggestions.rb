@@ -1,7 +1,7 @@
 class RemoveIndexesFromSuggestions < ActiveRecord::Migration[8.0]
   def change
-    remove_index :suggestions,
-      name: "index_suggestions_on_song_id_and_user_id"
+    # remove_index :suggestions,
+    #   name: "index_suggestions_on_song_id_and_user_id"
     remove_index :suggestions,
       name: "index_suggestions_on_song_id"
 
