@@ -60,12 +60,10 @@ gem "sitemap_generator"
 gem "aws-sdk-s3", require: false
 gem "meta-tags"
 # admin
-#gem "rails_admin", github: "railsadminteam/rails_admin", branch: "3.1-stable"
+# gem "rails_admin", github: "railsadminteam/rails_admin", branch: "3.1-stable"
 gem "rails_admin"
 # tailwind
 gem "cssbundling-rails"
-# dockerfile for fly.io
-gem "dockerfile-rails", ">= 1.7", :group => :development
 gem "id3tag"
 
 group :test do
@@ -82,6 +80,8 @@ group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
   gem "annotate"
+  # dockerfile for fly.io
+  gem "dockerfile-rails", ">= 1.7"
 end
 
 group :development, :test do

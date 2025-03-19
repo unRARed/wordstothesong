@@ -84,6 +84,10 @@ test:
 # Read https://guides.rubyonrails.org/configuring.html#configuring-a-database
 # for a full overview on how database connection configuration can be specified.
 
+# Share the prod database with operation env
+operation:
+  <<: *default
+  url: <%= ENV["DATABASE_URL"] %>
 # Store production database in the storage/ directory, which by default
 # is mounted as a persistent Docker volume in config/deploy.yml.
 production:
