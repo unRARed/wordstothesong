@@ -63,3 +63,5 @@ scripts/ytdl-mp3
 generated.txt
 
 node_modules
+
+/config/credentials/operation.key

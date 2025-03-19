@@ -87,13 +87,13 @@ test:
 # Share the prod database with operation env
 operation:
   <<: *default
-  url: <%= ENV["DATABASE_URL"] %>
+  url: <%= Rails.application.credentials.dig(:database_url) %>
+
 # Store production database in the storage/ directory, which by default
 # is mounted as a persistent Docker volume in config/deploy.yml.
 production:
   primary:
     <<: *default
-    database: 
     url: <%= ENV["DATABASE_URL"] %>
   cache:
     <<: *default
