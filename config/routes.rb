@@ -19,6 +19,15 @@ Rails.application.routes.draw do
   get "signup", to: "registrations#new"
   post "signup", to: "registrations#create"
 
+  resources(
+    :email_address_verifications,
+    only: [ :show ], param: :token
+  ) do
+    collection do
+      post "resend"
+    end
+  end
+
   resources :artists, param: :slug, only: [] do
     collection do
       # remote host

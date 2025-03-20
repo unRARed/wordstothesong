@@ -10,6 +10,13 @@ default: &default
 
 development:
   <<: *default
+  dispatchers:
+    - polling_interval: 30
+  workers:
+    - queues: "*"
+      threads: 3
+      processes: 1
+      polling_interval: 30.0
 
 test:
   <<: *default

@@ -1,0 +1,26 @@
+section.area
+  .container
+    .mx-auto.lg:w-2/5.md:w-2/3.w-full
+      .text-center
+        h2 Sign in
+      = form_with url: session_url, class: "contents" do |form|
+        = form.label :email_address
+        = form.email_field :email_address,
+          required: true, autofocus: true,
+          autocomplete: "username",
+          placeholder: "you@email.com",
+          value: params[:email_address],
+          class: "block shadow rounded-md border border-gray-400 outline-none px-3 py-2 mb-3 w-full"
+        = form.label :password
+        = form.password_field :password, required: true,
+          autocomplete: "current-password",
+          maxlength: 72,
+          class: "block shadow rounded-md border border-gray-400 outline-none px-3 py-2 mb-3 w-full"
+        div.text-center.mt-4
+          button type="submit" class="btn btn-primary" Sign in
+          br
+          small<
+            = link_to "Forgot password?", new_password_path
+        .mt-5.text-center
+          = link_to "No account, yet? Sign up here.",
+            signup_path

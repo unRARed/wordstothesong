@@ -5,9 +5,7 @@ Rails.application.configure do
 
   # Use Solid Queue in Development.
   config.active_job.queue_adapter = :solid_queue
-  config.solid_queue.connects_to =
-    { database: { writing: :queue } }
-  config.solid_queue.logger = ActiveSupport::Logger.new(STDOUT)
+  #config.solid_queue.connects_to = { database: { writing: :queue } }
 
   # Make code changes take effect immediately without server restart.
   config.enable_reloading = true
@@ -46,20 +44,24 @@ Rails.application.configure do
   # Set localhost to be used by links generated in mailer templates.
   config.action_mailer.default_url_options = { host: "localhost", port: 3000 }
 
+  # Use Letter Opener for email delivery in development.
+  config.action_mailer.delivery_method = :letter_opener
+  config.action_mailer.perform_deliveries = true
+
   # Print deprecation notices to the Rails logger.
   config.active_support.deprecation = :log
 
   # Raise an error on page load if there are pending migrations.
   config.active_record.migration_error = :page_load
 
-  # Highlight code that triggered database queries in logs.
-  config.active_record.verbose_query_logs = true
+  # DO NOT Highlight code that triggered database queries in logs.
+  config.active_record.verbose_query_logs = false
 
   # Append comments with runtime information tags to SQL queries in logs.
   config.active_record.query_log_tags_enabled = true
 
-  # Highlight code that enqueued background job in logs.
-  config.active_job.verbose_enqueue_logs = true
+  # DO NOT Highlight code that enqueued background job in logs.
+  config.active_job.verbose_enqueue_logs = false
 
   # Raises error for missing translations.
   # config.i18n.raise_on_missing_translations = true

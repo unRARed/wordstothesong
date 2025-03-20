@@ -21,10 +21,6 @@ default: &default
   # https://guides.rubyonrails.org/configuring.html#database-pooling
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
 
-development:
-  <<: *default
-  database: wordstothesong_development
-
   # The specified database role being used to connect to postgres.
   # To create additional roles in postgres see `$ createuser --help`.
   # When left blank, postgres will use the default role. This is
@@ -84,6 +80,20 @@ test:
 # Read https://guides.rubyonrails.org/configuring.html#configuring-a-database
 # for a full overview on how database connection configuration can be specified.
 
+development:
+  primary:
+    <<: *default
+    database: wordstothesong_development
+  cache:
+    <<: *default
+    database: wordstothesong_development
+  queue:
+    <<: *default
+    database: wordstothesong_development
+  cable:
+    <<: *default
+    database: wordstothesong_development
+
 # Share the prod database with operation env
 operation:
   <<: *default
@@ -107,3 +117,4 @@ production:
     <<: *default
     migrations_paths: db/cable_migrate
     url: <%= URI.parse(ENV["DATABASE_URL"]).tap { |url| url.path += "_cable" } if ENV["DATABASE_URL"] %>
+

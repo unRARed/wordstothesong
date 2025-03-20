@@ -14,7 +14,11 @@
 #
 
 class User < ApplicationRecord
+  include EmailAddressVerification
+
   has_secure_password
+  has_email_address_verification
+
   has_many :sessions, dependent: :destroy
   has_many :artists, dependent: :nullify
   has_many :friendships, dependent: :destroy
@@ -78,6 +82,8 @@ class User < ApplicationRecord
       )
     )
   end
+
+  def verify = update!(is_verified: true)
 
   rails_admin do
     list do
