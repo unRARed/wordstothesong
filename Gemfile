@@ -54,7 +54,7 @@ gem "ransack"
 # pagination
 gem "kaminari"
 # youtube API
-gem 'yt', '~> 0.34.0'
+gem "yt", "~> 0.34.0"
 # seo
 gem "sitemap_generator"
 gem "aws-sdk-s3", require: false
@@ -74,6 +74,7 @@ group :test do
   gem "capybara"
   gem "simplecov", require: false
   gem "launchy"
+  gem "rack_session_access"
 end
 
 group :development do

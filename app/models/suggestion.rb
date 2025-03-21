@@ -21,7 +21,6 @@ class Suggestion < ApplicationRecord
   has_many :lines
   # has_many :turns
 
-  validates :user_id, presence: true
   validates :song_id, uniqueness: { scope: :user_id },
     if: Proc.new { |s| s.song_id.present? }
 

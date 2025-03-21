@@ -7,7 +7,7 @@ section.area#suggest-a-song
       ) do |form|
         = form.hidden_field :kind
         fieldset.fieidset
-          = form.label  :song_name, "Artist",
+          = form.label  :artist_name, "Artist",
             class: 'fieldset-label'
           = form.text_field :artist_name,
             value: @suggestion.artist_name,

@@ -1,6 +1,4 @@
 class SuggestionsController < ApplicationController
-  skip_before_action :require_authentication
-
   def new
     @suggestion = Suggestion.new
     authorize @suggestion
@@ -10,8 +8,8 @@ class SuggestionsController < ApplicationController
     @suggestion = Suggestion.new(suggestion_params)
     authorize @suggestion
 
-    @suggestion.user =
-      Current.user || User.where(is_admin: true)&.first
+    @suggestion.user = Current.user ||
+      User.where(is_admin: true)&.first
     @suggestion.save!
 
     redirect_to songs_path, notice: "Suggestion received. " \

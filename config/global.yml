@@ -6,4 +6,4 @@ development:
   remote_host: "https://wordstothesong.com"
 
 test:
-  remote_host: "http://localhost:4444"
+  remote_host: "http://example.com"

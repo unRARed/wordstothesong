@@ -13,6 +13,7 @@ require 'rspec/rails'
 require "capybara/rspec"
 require 'simplecov'
 require "selenium-webdriver"
+require "rack_session_access/capybara"
 SimpleCov.start
 
 WebMock.disable_net_connect!(
