@@ -1,0 +1,8 @@
+p
+  span> Reset your password at
+  = link_to "this password reset page",
+    edit_password_url(@user.password_reset_token)
+  span .
+
+p
+  small This link will expire within the next 10 minutes.

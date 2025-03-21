@@ -3,7 +3,7 @@ require "active_support/core_ext/integer/time"
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
 
-  config.x.url = ENV.fetch("RAILS_DOMAIN", nil)
+  config.x.url = "wordstothesong.com"
   config.x.protocol = "https://"
   config.x.base_url = "#{config.x.protocol}#{config.x.url}"
 
@@ -13,6 +13,8 @@ Rails.application.configure do
   config.action_mailer.default_url_options = ssl_options
   config.action_mailer.perform_deliveries = true
   config.action_mailer.delivery_method = :smtp
+  config.action_mailer.asset_host =
+    "#{config.x.protocol}#{config.x.url}"
 
   # Code is not reloaded between requests.
   config.enable_reloading = false
@@ -65,7 +67,7 @@ Rails.application.configure do
 
   # Ignore bad email addresses and do not raise email delivery errors.
   # Set this to true and configure the email server for immediate delivery to raise delivery errors.
-  # config.action_mailer.raise_delivery_errors = false
+  config.action_mailer.raise_delivery_errors = true
 
 
   # Specify outgoing SMTP server. Remember to add smtp/* credentials via rails credentials:edit.
